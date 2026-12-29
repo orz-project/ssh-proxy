@@ -1,0 +1,58 @@
+# Shared task-manager diagnostics. Browser snapshots continue to use Chinese.
+_version: 2
+
+app.manager.shutting_down:
+    zh: "服务正在关闭"
+    en: "Service is shutting down"
+
+app.manager.task_limit:
+    zh: "活动任务数量已达上限"
+    en: "Active task limit reached"
+
+app.manager.log_error:
+    zh: "无法写入日志文件 %{error}"
+    en: "Cannot write the log file: %{error}"
+
+app.manager.started:
+    zh: "已启动"
+    en: "Started"
+
+app.manager.task_panic:
+    zh: "操作任务异常结束"
+    en: "Task terminated unexpectedly"
+
+app.manager.task_not_found:
+    zh: "活动任务不存在"
+    en: "Active task not found"
+
+app.manager.auth_expired:
+    zh: "认证请求已失效"
+    en: "Authentication request has expired"
+
+app.manager.retry:
+    zh: "%{status}，%{seconds} 秒后重试"
+    en: "%{status}; retrying in %{seconds} seconds"
+
+app.manager.waiting_agent_install:
+    zh: "等待确认安装中继代理"
+    en: "Waiting for relay agent installation approval"
+
+app.manager.waiting_auth:
+    zh: "等待身份认证"
+    en: "Waiting for authentication"
+
+app.manager.operation_complete:
+    zh: "操作完成"
+    en: "Operation complete"
+
+app.manager.warning:
+    zh: "警告（%{code}）：%{message}"
+    en: "Warning (%{code}): %{message}"
+
+app.manager.completed:
+    zh: "已完成"
+    en: "Completed"
+
+app.manager.task_stopped:
+    zh: "任务已停止"
+    en: "Task stopped"

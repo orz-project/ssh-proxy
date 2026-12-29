@@ -1,0 +1,27 @@
+[package]
+name = "ssh-proxy-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ssh-proxy"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", default-features = false, features = ["std", "help", "usage", "derive", "error-context"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
+rpassword = "8.0"
+rustyline = { version = "19", default-features = false, features = ["custom-bindings"] }
+serde_json = "1"
+ssh-proxy-app = { path = "../app" }
+ssh-proxy-core = { path = "../core" }
+ssh-proxy-web = { path = "../web" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync"] }
+
+[target.'cfg(windows)'.dependencies]
+clipboard-win = "5.5"
+
+[build-dependencies]
+lzma-rust2 = { version = "0.27.0", default-features = false, features = ["std", "xz", "encoder"] }
+sha2 = "0.11"

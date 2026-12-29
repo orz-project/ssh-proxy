@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/agent", "crates/app", "crates/cli", "crates/core", "crates/fs", "crates/protocol", "crates/web"]
+default-members = ["crates/agent", "crates/app", "crates/cli", "crates/core", "crates/fs", "crates/protocol", "crates/web"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[patch.crates-io]
+russh = { git = "https://github.com/Doddddd/russh.git", branch = "main" }
+
+[profile.dev]
+incremental = false
+
+[profile.test]
+incremental = false
+
+[profile.release]
+opt-level = "s"
+strip = "symbols"
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+
+[profile.android-cli]
+inherits = "release"
+opt-level = "s"
+panic = "abort"

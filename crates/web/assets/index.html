@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#f6f7f9" />
+        <meta name="ssh-proxy-authentication" content="required" />
+        <meta name="description" content="SSH Proxy Web 控制台" />
+        <title>SSH Proxy</title>
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="/assets/styles/tokens.css" />
+        <link rel="stylesheet" href="/assets/styles/layout.css" />
+        <link rel="stylesheet" href="/assets/styles/components.css" />
+        <link rel="stylesheet" href="/assets/styles/pages.css" />
+        <link rel="stylesheet" href="/assets/styles/responsive.css" />
+    </head>
+    <body>
+        <svg class="svg-sprite" aria-hidden="true" focusable="false">
+            <symbol id="icon-brand" viewBox="0 0 20 20">
+                <path
+                    d="M3.5 6.5h7.5l3 3.5-3 3.5H3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="M11 6.5h5.5M11 13.5h5.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-github" viewBox="0 0 24 24">
+                <path
+                    fill="currentColor"
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.754-1.335-1.754-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.382 1.235-3.222-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.48 11.48 0 0 1 3-.405c1.02.005 2.045.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.913 1.23 3.222 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+            </symbol>
+            <symbol id="icon-plug" viewBox="0 0 20 20">
+                <path
+                    d="M7.5 3.5v3M12.5 3.5v3M5.5 6.5h9v2.5a4.5 4.5 0 0 1-9 0V6.5ZM10 13.5v3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-layers" viewBox="0 0 20 20">
+                <path
+                    d="M10 3.2 3.2 6.8 10 10.4l6.8-3.6L10 3.2ZM3.2 10l6.8 3.6 6.8-3.6M3.2 13.2l6.8 3.6 6.8-3.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-terminal" viewBox="0 0 20 20">
+                <rect
+                    x="2.8"
+                    y="3.8"
+                    width="14.4"
+                    height="12.4"
+                    rx="2.2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <path
+                    d="M6.2 8 8.7 10.3 6.2 12.6M10.5 12.6h3.3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-sliders" viewBox="0 0 20 20">
+                <path
+                    d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                />
+                <circle
+                    cx="7"
+                    cy="5.5"
+                    r="1.6"
+                    fill="var(--bg-surface)"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <circle
+                    cx="13"
+                    cy="10"
+                    r="1.6"
+                    fill="var(--bg-surface)"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <circle
+                    cx="8.5"
+                    cy="14.5"
+                    r="1.6"
+                    fill="var(--bg-surface)"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+            </symbol>
+            <symbol id="icon-upload" viewBox="0 0 20 20">
+                <path
+                    d="M10 13.5V4.2M6.2 7.8 10 4l3.8 3.8M4 15.8h12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-download" viewBox="0 0 20 20">
+                <path
+                    d="M10 4v9.3M6.2 9.8 10 13.6l3.8-3.8M4 15.8h12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-gauge" viewBox="0 0 20 20">
+                <path
+                    d="M4.2 14.8a7.2 7.2 0 1 1 11.6 0M10 11.5l3.2-3.4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+                <circle cx="10" cy="12" r="1.2" fill="currentColor" />
+            </symbol>
+            <symbol id="icon-list" viewBox="0 0 20 20">
+                <path
+                    d="M6.8 5.5h9.7M6.8 10h9.7M6.8 14.5h9.7M3.5 5.5h.5M3.5 10h.5M3.5 14.5h.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-shield-check" viewBox="0 0 20 20">
+                <path
+                    d="M10 2.8 4.2 5.1v4.7c0 3.7 2.5 6.4 5.8 7.4 3.3-1 5.8-3.7 5.8-7.4V5.1L10 2.8Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="m7.5 10.2 1.8 1.8 3.4-3.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-download-cloud" viewBox="0 0 20 20">
+                <path
+                    d="M6.5 14.5H5.2a3.2 3.2 0 0 1-.4-6.4 4.5 4.5 0 0 1 8.8-1A3 3 0 0 1 15 13M10 10.5v6M7.6 14.2 10 16.6l2.4-2.4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-stop-circle" viewBox="0 0 20 20">
+                <circle
+                    cx="10"
+                    cy="10"
+                    r="7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <rect
+                    x="7.4"
+                    y="7.4"
+                    width="5.2"
+                    height="5.2"
+                    rx="0.8"
+                    fill="currentColor"
+                />
+            </symbol>
+            <symbol id="icon-copy" viewBox="0 0 20 20">
+                <rect
+                    x="7.2"
+                    y="7.2"
+                    width="9.2"
+                    height="9.2"
+                    rx="1.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                />
+                <path
+                    d="M12.6 7.2V5.2a1.6 1.6 0 0 0-1.6-1.6H5.2a1.6 1.6 0 0 0-1.6 1.6V11a1.6 1.6 0 0 0 1.6 1.6h2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-check" viewBox="0 0 20 20">
+                <path
+                    d="m4.5 10.5 3.6 3.6 7.4-7.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-rotate-ccw" viewBox="0 0 20 20">
+                <path
+                    d="M4.2 8.5A6.3 6.3 0 1 1 5.6 14M4.2 4.4v4.2h4.2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-trash" viewBox="0 0 20 20">
+                <path
+                    d="M4.2 5.8h11.6M8 3.6h4M6 5.8l.7 10a1.4 1.4 0 0 0 1.4 1.3h3.8a1.4 1.4 0 0 0 1.4-1.3l.7-10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-bookmark" viewBox="0 0 20 20">
+                <path
+                    d="M5.5 3.6h9a1.2 1.2 0 0 1 1.2 1.2v11.8L10 13.2l-5.7 3.4V4.8a1.2 1.2 0 0 1 1.2-1.2Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-sun" viewBox="0 0 20 20">
+                <circle
+                    cx="10"
+                    cy="10"
+                    r="3.4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <path
+                    d="M10 2.6v1.6M10 15.8v1.6M2.6 10h1.6M15.8 10h1.6M4.8 4.8l1.1 1.1M14.1 14.1l1.1 1.1M15.2 4.8l-1.1 1.1M5.9 14.1l-1.1 1.1"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-moon" viewBox="0 0 20 20">
+                <path
+                    d="M15.8 12.2A6.2 6.2 0 0 1 7.8 4.2a6.4 6.4 0 1 0 8 8Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-monitor" viewBox="0 0 20 20">
+                <rect
+                    x="2.8"
+                    y="3.8"
+                    width="14.4"
+                    height="9.6"
+                    rx="1.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <path
+                    d="M7.2 16.4h5.6M10 13.4v3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-chevron-down" viewBox="0 0 20 20">
+                <path
+                    d="m5.5 7.8 4.5 4.5 4.5-4.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-chevron-right" viewBox="0 0 20 20">
+                <path
+                    d="m7.8 5.5 4.5 4.5-4.5 4.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-x" viewBox="0 0 20 20">
+                <path
+                    d="m5.5 5.5 9 9M14.5 5.5l-9 9"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-alert-triangle" viewBox="0 0 20 20">
+                <path
+                    d="M10 3.4 2.8 16h14.4L10 3.4ZM10 8.2v3.6M10 14.1h.01"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-lock" viewBox="0 0 20 20">
+                <rect
+                    x="4.5"
+                    y="8.8"
+                    width="11"
+                    height="7.6"
+                    rx="1.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <path
+                    d="M7 8.8V6.6a3 3 0 0 1 6 0v2.2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-key" viewBox="0 0 20 20">
+                <circle
+                    cx="7"
+                    cy="10"
+                    r="3.2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                />
+                <path
+                    d="M10.2 10h6.6M14.2 10v2.4M16.4 10v1.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-arrow-right" viewBox="0 0 20 20">
+                <path
+                    d="M4.2 10h11.6M11.6 5.8 15.8 10l-4.2 4.2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-arrow-left-right" viewBox="0 0 20 20">
+                <path
+                    d="M4.2 7.2h11.6M12.6 4.4l3.2 2.8-3.2 2.8M15.8 12.8H4.2M7.4 10l-3.2 2.8 3.2 2.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-pause" viewBox="0 0 20 20">
+                <path
+                    d="M7.2 4.8v10.4M12.8 4.8v10.4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                />
+            </symbol>
+            <symbol id="icon-play" viewBox="0 0 20 20">
+                <path
+                    d="m6.5 4.8 8.5 5.2-8.5 5.2V4.8Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-inbox" viewBox="0 0 20 20">
+                <path
+                    d="M3.4 11.4 5.2 4.5h9.6l1.8 6.9v4.2a1.4 1.4 0 0 1-1.4 1.4H4.8a1.4 1.4 0 0 1-1.4-1.4v-4.2Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="M3.4 11.4h4l1.1 1.8h3l1.1-1.8h4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+            <symbol id="icon-plus" viewBox="0 0 20 20">
+                <path
+                    d="M10 4.5v11M4.5 10h11"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                />
+            </symbol>
+        </svg>
+
+        <a class="skip-link" href="#main-content">跳转到主要内容</a>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a
+                    class="brand"
+                    id="brand-link"
+                    href="#connections"
+                    aria-label="SSH Proxy 连接页面"
+                >
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg class="icon icon-md">
+                            <use href="#icon-brand"></use>
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <span class="brand-name">ssh<span>·</span>proxy</span>
+                        <span class="brand-subtitle">隧道控制台</span>
+                    </span>
+                </a>
+                <nav class="side-nav" aria-label="主导航">
+                    <button
+                        class="nav-item active"
+                        data-page="connections"
+                        aria-current="page"
+                        type="button"
+                    >
+                        <svg class="icon nav-icon" aria-hidden="true">
+                            <use href="#icon-plug"></use>
+                        </svg>
+                        <span class="nav-label">连接</span>
+                    </button>
+                    <button
+                        class="nav-item"
+                        data-page="management"
+                        type="button"
+                    >
+                        <svg class="icon nav-icon" aria-hidden="true">
+                            <use href="#icon-layers"></use>
+                        </svg>
+                        <span class="nav-label">任务</span>
+                        <span class="nav-count" id="task-count">0</span>
+                    </button>
+                    <button class="nav-item" data-page="logs" type="button">
+                        <svg class="icon nav-icon" aria-hidden="true">
+                            <use href="#icon-terminal"></use>
+                        </svg>
+                        <span class="nav-label">日志</span>
+                        <span
+                            class="nav-count nav-error-badge"
+                            id="log-error-badge"
+                            hidden
+                            >0</span
+                        >
+                    </button>
+                    <button class="nav-item" data-page="settings" type="button">
+                        <svg class="icon nav-icon" aria-hidden="true">
+                            <use href="#icon-sliders"></use>
+                        </svg>
+                        <span class="nav-label">设置</span>
+                    </button>
+                </nav>
+                <div class="sidebar-bottom">
+                    <div
+                        class="theme-switcher"
+                        role="group"
+                        aria-label="界面主题"
+                    >
+                        <button
+                            class="theme-choice"
+                            type="button"
+                            data-theme-choice="light"
+                            aria-pressed="false"
+                            title="浅色主题"
+                        >
+                            <svg class="icon icon-sm" aria-hidden="true">
+                                <use href="#icon-sun"></use>
+                            </svg>
+                            <span>浅色</span>
+                        </button>
+                        <button
+                            class="theme-choice active"
+                            type="button"
+                            data-theme-choice="system"
+                            aria-pressed="true"
+                            title="跟随系统"
+                        >
+                            <svg class="icon icon-sm" aria-hidden="true">
+                                <use href="#icon-monitor"></use>
+                            </svg>
+                            <span>自动</span>
+                        </button>
+                        <button
+                            class="theme-choice"
+                            type="button"
+                            data-theme-choice="dark"
+                            aria-pressed="false"
+                            title="深色主题"
+                        >
+                            <svg class="icon icon-sm" aria-hidden="true">
+                                <use href="#icon-moon"></use>
+                            </svg>
+                            <span>深色</span>
+                        </button>
+                    </div>
+                    <div
+                        class="connection-chip"
+                        id="web-authentication-status"
+                    ></div>
+                    <span class="version-label">SSH Proxy WebUI</span>
+                </div>
+            </aside>
+
+            <main class="main-panel" id="main-content" tabindex="-1">
+                <header class="topbar">
+                    <div class="breadcrumb">
+                        <span>SSH Proxy</span>
+                        <span class="breadcrumb-slash" aria-hidden="true"
+                            >/</span
+                        >
+                        <strong id="breadcrumb-page">连接</strong>
+                    </div>
+                    <div class="topbar-actions">
+                        <div
+                            class="topbar-status"
+                            id="connection-status"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span id="connection-status-text"
+                                >正在连接控制台…</span
+                            >
+                        </div>
+                        <a
+                            class="icon-button"
+                            href="https://github.com/orz-project/ssh-proxy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="在 GitHub 上查看 SSH Proxy"
+                            aria-label="SSH Proxy 的 GitHub 仓库（在新标签页打开）"
+                        >
+                            <svg class="icon icon-md" aria-hidden="true">
+                                <use href="#icon-github"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </header>
+
+                <div class="content-wrap">
+                    <div
+                        class="toast-region"
+                        id="toasts"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="false"
+                    ></div>
+
+                    <section
+                        class="page active"
+                        id="page-connections"
+                        aria-labelledby="title-connections"
+                    >
+                        <div class="page-heading">
+                            <div>
+                                <h1 id="title-connections" tabindex="-1">
+                                    连接工作台
+                                </h1>
+                                <p class="page-description">
+                                    按场景配置远程访问、本地发布或中继运维工具，右侧即时反馈运行状态与结果。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="metric-grid">
+                            <button
+                                class="metric-card metric-card-interactive"
+                                data-page-link="management"
+                                type="button"
+                            >
+                                <div class="metric-label">运行中隧道与任务</div>
+                                <div class="metric-row">
+                                    <strong id="metric-active">0</strong>
+                                </div>
+                                <div
+                                    class="metric-note"
+                                    id="metric-active-note"
+                                >
+                                    点击查看全部任务
+                                </div>
+                            </button>
+                            <article class="metric-card">
+                                <div class="metric-label">最近测速下行</div>
+                                <div class="metric-row">
+                                    <strong id="metric-speed">—</strong>
+                                    <span class="metric-unit">Mbps</span>
+                                </div>
+                                <div class="metric-note" id="metric-speed-note">
+                                    尚未执行测速
+                                </div>
+                            </article>
+                            <button
+                                class="metric-card metric-card-interactive"
+                                id="metric-presets-card"
+                                type="button"
+                            >
+                                <div class="metric-label">已保存预设</div>
+                                <div class="metric-row">
+                                    <strong id="metric-presets">0</strong>
+                                </div>
+                                <div class="metric-note">
+                                    保存在当前浏览器本地
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="workbench-grid">
+                            <section
+                                class="panel workbench-panel"
+                                aria-labelledby="connection-title"
+                            >
+                                <div class="panel-heading">
+                                    <h2 id="connection-title">
+                                        中继与操作配置
+                                    </h2>
+                                </div>
+
+                                <div
+                                    class="segmented-tabs"
+                                    role="tablist"
+                                    aria-label="工作台操作场景"
+                                >
+                                    <button
+                                        class="segmented-tab active"
+                                        id="tab-connect"
+                                        role="tab"
+                                        aria-selected="true"
+                                        data-workbench-tab="connect"
+                                        type="button"
+                                    >
+                                        <svg
+                                            class="icon icon-sm"
+                                            aria-hidden="true"
+                                        >
+                                            <use href="#icon-download"></use>
+                                        </svg>
+                                        <span>访问远程</span>
+                                    </button>
+                                    <button
+                                        class="segmented-tab"
+                                        id="tab-publish"
+                                        role="tab"
+                                        aria-selected="false"
+                                        data-workbench-tab="publish"
+                                        type="button"
+                                    >
+                                        <svg
+                                            class="icon icon-sm"
+                                            aria-hidden="true"
+                                        >
+                                            <use href="#icon-upload"></use>
+                                        </svg>
+                                        <span>发布本地</span>
+                                    </button>
+                                    <button
+                                        class="segmented-tab"
+                                        id="tab-tools"
+                                        role="tab"
+                                        aria-selected="false"
+                                        data-workbench-tab="tools"
+                                        type="button"
+                                    >
+                                        <svg
+                                            class="icon icon-sm"
+                                            aria-hidden="true"
+                                        >
+                                            <use href="#icon-gauge"></use>
+                                        </svg>
+                                        <span>中继工具</span>
+                                    </button>
+                                </div>
+
+                                <select
+                                    id="service-role"
+                                    name="service-role"
+                                    hidden
+                                    aria-hidden="true"
+                                    tabindex="-1"
+                                >
+                                    <option value="connect">
+                                        访问远程服务
+                                    </option>
+                                    <option value="publish">
+                                        发布本地服务
+                                    </option>
+                                </select>
+
+                                <p class="context-banner" id="service-help">
+                                    访问：在这台设备监听本地端口，连接中继上已发布的服务。
+                                </p>
+
+                                <form
+                                    id="connection-form"
+                                    autocomplete="off"
+                                    inert
+                                >
+                                    <div class="form-section">
+                                        <div class="section-caption">
+                                            <span>1 · 中继服务器</span>
+                                        </div>
+                                        <div class="field-grid endpoint-grid">
+                                            <div class="field combobox-field">
+                                                <label for="relay-host"
+                                                    >SSH 主机别名或地址</label
+                                                >
+                                                <div class="combobox">
+                                                    <input
+                                                        id="relay-host"
+                                                        name="relay-host"
+                                                        role="combobox"
+                                                        placeholder="office 或 alice@relay:2222"
+                                                        autocapitalize="none"
+                                                        spellcheck="false"
+                                                        aria-describedby="relay-help"
+                                                        aria-autocomplete="list"
+                                                        aria-expanded="false"
+                                                        aria-controls="ssh-host-menu"
+                                                        required
+                                                    />
+                                                    <div
+                                                        class="combobox-menu"
+                                                        id="ssh-host-menu"
+                                                        role="listbox"
+                                                        aria-label="SSH 主机别名列表"
+                                                        hidden
+                                                    ></div>
+                                                </div>
+                                                <p
+                                                    class="ssh-host-preview"
+                                                    id="ssh-host-preview"
+                                                    hidden
+                                                ></p>
+                                            </div>
+                                            <label class="field field-small"
+                                                ><span>SSH 端口</span
+                                                ><input
+                                                    id="relay-port"
+                                                    name="relay-port"
+                                                    type="number"
+                                                    inputmode="numeric"
+                                                    min="1"
+                                                    max="65535"
+                                                    placeholder="自动"
+                                            /></label>
+                                        </div>
+                                        <div class="field-grid">
+                                            <label class="field"
+                                                ><span>登录用户</span
+                                                ><input
+                                                    id="relay-user"
+                                                    name="relay-user"
+                                                    placeholder="自动"
+                                                    autocapitalize="none"
+                                                    spellcheck="false"
+                                            /></label>
+                                            <label class="field"
+                                                ><span>身份验证</span
+                                                ><select
+                                                    id="relay-auth"
+                                                    name="relay-auth"
+                                                >
+                                                    <option value="Auto">
+                                                        自动
+                                                    </option>
+                                                    <option value="Key">
+                                                        SSH 私钥
+                                                    </option>
+                                                    <option value="Agent">
+                                                        SSH Agent
+                                                    </option>
+                                                    <option value="Password">
+                                                        密码
+                                                    </option>
+                                                </select></label
+                                            >
+                                        </div>
+                                        <p
+                                            class="form-footnote"
+                                            id="relay-help"
+                                        >
+                                            支持从 ~/.ssh/config
+                                            自动联想主机别名；留空端口和用户时将自动解析。
+                                        </p>
+                                    </div>
+
+                                    <div
+                                        class="form-section"
+                                        id="tunnel-fields-section"
+                                    >
+                                        <div class="section-caption">
+                                            <span>2 · 端口映射</span>
+                                            <span
+                                                class="direction-pill"
+                                                id="endpoint-direction-pill"
+                                            >
+                                                中继端口 → 本地监听
+                                            </span>
+                                        </div>
+                                        <div class="field-grid endpoint-grid">
+                                            <label class="field"
+                                                ><span id="target-address-label"
+                                                    >本地监听地址</span
+                                                ><input
+                                                    id="target-host"
+                                                    name="target-host"
+                                                    value="127.0.0.1"
+                                                    autocapitalize="none"
+                                                    spellcheck="false"
+                                                    required
+                                            /></label>
+                                            <label class="field field-small"
+                                                ><span id="target-port-label"
+                                                    >本地监听端口</span
+                                                ><input
+                                                    id="target-port"
+                                                    name="target-port"
+                                                    type="number"
+                                                    inputmode="numeric"
+                                                    min="1"
+                                                    max="65535"
+                                                    placeholder="8080"
+                                            /></label>
+                                        </div>
+                                        <label class="field"
+                                            ><span>设备名称</span
+                                            ><input
+                                                id="device-name"
+                                                name="device-name"
+                                                placeholder="我的设备"
+                                        /></label>
+                                    </div>
+
+                                    <div class="form-section">
+                                        <label class="field"
+                                            ><span
+                                                >中继端口
+                                                <small
+                                                    class="field-badge"
+                                                    id="proxy-port-note"
+                                                    >必填</small
+                                                ></span
+                                            ><input
+                                                id="proxy-port"
+                                                name="proxy-port"
+                                                type="number"
+                                                inputmode="numeric"
+                                                min="1"
+                                                max="65535"
+                                                placeholder="9000"
+                                        /></label>
+                                    </div>
+
+                                    <div
+                                        class="form-section"
+                                        id="tools-section"
+                                        hidden
+                                    >
+                                        <div class="section-caption">
+                                            <span>2 · 运维与诊断工具</span>
+                                        </div>
+                                        <div class="tools-grid">
+                                            <button
+                                                class="action-card"
+                                                data-operation="speed"
+                                                type="button"
+                                            >
+                                                <span
+                                                    class="action-symbol action-symbol-amber"
+                                                    aria-hidden="true"
+                                                >
+                                                    <svg class="icon">
+                                                        <use
+                                                            href="#icon-gauge"
+                                                        ></use>
+                                                    </svg>
+                                                </span>
+                                                <span class="action-copy"
+                                                    ><strong>网络测速</strong
+                                                    ><span
+                                                        >上下行吞吐、RTT
+                                                        与抖动</span
+                                                    ></span
+                                                >
+                                            </button>
+                                            <button
+                                                class="action-card"
+                                                data-operation="list"
+                                                type="button"
+                                            >
+                                                <span
+                                                    class="action-symbol action-symbol-green"
+                                                    aria-hidden="true"
+                                                >
+                                                    <svg class="icon">
+                                                        <use
+                                                            href="#icon-list"
+                                                        ></use>
+                                                    </svg>
+                                                </span>
+                                                <span class="action-copy"
+                                                    ><strong
+                                                        >查询活动会话</strong
+                                                    ><span
+                                                        >查看中继上所有发布与访问</span
+                                                    ></span
+                                                >
+                                            </button>
+                                            <button
+                                                class="action-card"
+                                                id="check-agent"
+                                                data-operation="check"
+                                                type="button"
+                                            >
+                                                <span
+                                                    class="action-symbol action-symbol-blue"
+                                                    aria-hidden="true"
+                                                >
+                                                    <svg class="icon">
+                                                        <use
+                                                            href="#icon-shield-check"
+                                                        ></use>
+                                                    </svg>
+                                                </span>
+                                                <span class="action-copy"
+                                                    ><strong
+                                                        >检查中继代理</strong
+                                                    ><span
+                                                        >检查版本、路径与
+                                                        SHA-256</span
+                                                    ></span
+                                                >
+                                            </button>
+                                            <button
+                                                class="action-card"
+                                                id="install-agent"
+                                                data-operation="install"
+                                                type="button"
+                                            >
+                                                <span
+                                                    class="action-symbol action-symbol-blue"
+                                                    aria-hidden="true"
+                                                >
+                                                    <svg class="icon">
+                                                        <use
+                                                            href="#icon-download-cloud"
+                                                        ></use>
+                                                    </svg>
+                                                </span>
+                                                <span class="action-copy"
+                                                    ><strong
+                                                        >安装 / 更新代理</strong
+                                                    ><span
+                                                        >推送或原子更新内嵌代理</span
+                                                    ></span
+                                                >
+                                            </button>
+                                        </div>
+                                        <div class="tools-danger-bar">
+                                            <button
+                                                class="button button-secondary danger-outline"
+                                                data-operation="kill"
+                                                type="button"
+                                            >
+                                                <svg
+                                                    class="icon icon-sm"
+                                                    aria-hidden="true"
+                                                >
+                                                    <use
+                                                        href="#icon-stop-circle"
+                                                    ></use>
+                                                </svg>
+                                                <span>停止指定端口会话</span>
+                                            </button>
+                                            <button
+                                                class="button button-secondary danger-outline"
+                                                data-operation="kill"
+                                                data-kill-all="true"
+                                                type="button"
+                                            >
+                                                <svg
+                                                    class="icon icon-sm"
+                                                    aria-hidden="true"
+                                                >
+                                                    <use
+                                                        href="#icon-trash"
+                                                    ></use>
+                                                </svg>
+                                                <span>停止全部会话</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <details
+                                        class="advanced-settings"
+                                        id="advanced-connection-details"
+                                    >
+                                        <summary>
+                                            <span>高级连接设置</span>
+                                            <svg
+                                                class="icon icon-sm summary-chevron"
+                                                aria-hidden="true"
+                                            >
+                                                <use
+                                                    href="#icon-chevron-down"
+                                                ></use>
+                                            </svg>
+                                        </summary>
+                                        <div class="advanced-fields">
+                                            <label class="field"
+                                                ><span>远端代理路径</span
+                                                ><input
+                                                    id="agent-path"
+                                                    name="agent-path"
+                                                    placeholder="自动选择"
+                                                    autocapitalize="none"
+                                                    spellcheck="false"
+                                            /></label>
+                                            <label class="field"
+                                                ><span>连接超时（秒）</span
+                                                ><input
+                                                    id="connect-timeout"
+                                                    name="connect-timeout"
+                                                    type="number"
+                                                    inputmode="numeric"
+                                                    min="1"
+                                                    max="300"
+                                                    placeholder="自动"
+                                            /></label>
+                                            <label class="field"
+                                                ><span>SSH 私钥文件</span
+                                                ><input
+                                                    id="relay-identity"
+                                                    name="relay-identity"
+                                                    placeholder="~/.ssh/id_ed25519"
+                                                    autocapitalize="none"
+                                                    spellcheck="false"
+                                            /></label>
+                                            <label class="field"
+                                                ><span
+                                                    >已知主机文件（known_hosts）</span
+                                                ><input
+                                                    id="known-hosts"
+                                                    name="known-hosts"
+                                                    placeholder="~/.ssh/known_hosts"
+                                                    autocapitalize="none"
+                                                    spellcheck="false"
+                                            /></label>
+                                            <p class="form-footnote">
+                                                命令行指定的路径为只读。留空时优先读取
+                                                SSH 主机配置，再使用全局设置。
+                                            </p>
+                                        </div>
+                                    </details>
+
+                                    <p class="form-footnote">
+                                        首次连接主机时，将弹出指纹核对确认框。
+                                    </p>
+
+                                    <div
+                                        class="form-actions"
+                                        id="tunnel-form-actions"
+                                    >
+                                        <button
+                                            class="button button-secondary"
+                                            id="save-preset-button"
+                                            type="button"
+                                        >
+                                            <svg
+                                                class="icon icon-sm"
+                                                aria-hidden="true"
+                                            >
+                                                <use
+                                                    href="#icon-bookmark"
+                                                ></use>
+                                            </svg>
+                                            <span>保存为预设</span>
+                                        </button>
+                                        <button
+                                            class="button button-primary"
+                                            id="connection-submit"
+                                            type="submit"
+                                        >
+                                            <span id="connection-submit-label"
+                                                >访问服务</span
+                                            >
+                                            <svg
+                                                class="icon icon-sm"
+                                                aria-hidden="true"
+                                            >
+                                                <use
+                                                    href="#icon-arrow-right"
+                                                ></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </form>
+                            </section>
+
+                            <div class="workbench-side">
+                                <section
+                                    class="panel live-panel"
+                                    id="workbench-live-panel"
+                                    aria-labelledby="live-panel-title"
+                                >
+                                    <div class="panel-heading">
+                                        <h2 id="live-panel-title">实时动态</h2>
+                                        <button
+                                            class="text-button view-all"
+                                            data-page-link="management"
+                                            type="button"
+                                        >
+                                            <span>查看全部任务</span>
+                                            <svg
+                                                class="icon icon-sm"
+                                                aria-hidden="true"
+                                            >
+                                                <use
+                                                    href="#icon-arrow-right"
+                                                ></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <div class="live-subblock">
+                                        <div class="live-subhead">
+                                            <span>运行中隧道</span>
+                                            <span
+                                                class="live-badge"
+                                                id="live-tunnel-count"
+                                                >0</span
+                                            >
+                                        </div>
+                                        <div
+                                            class="live-tunnels"
+                                            id="workbench-tunnels"
+                                        ></div>
+                                    </div>
+
+                                    <div class="live-subblock">
+                                        <div class="live-subhead">
+                                            <span>最新诊断与工具结果</span>
+                                        </div>
+                                        <div
+                                            class="live-tool-result"
+                                            id="workbench-tool-result"
+                                        ></div>
+                                    </div>
+                                </section>
+
+                                <section
+                                    class="panel presets-panel"
+                                    id="presets-panel"
+                                    aria-labelledby="presets-title"
+                                >
+                                    <div class="panel-heading">
+                                        <h2 id="presets-title">常用连接预设</h2>
+                                        <span
+                                            class="log-count"
+                                            id="preset-count"
+                                            >0 项</span
+                                        >
+                                    </div>
+                                    <div
+                                        class="preset-list"
+                                        id="preset-list"
+                                    ></div>
+                                </section>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section
+                        class="page"
+                        id="page-management"
+                        aria-labelledby="title-management"
+                    >
+                        <div class="page-heading">
+                            <div>
+                                <h1 id="title-management" tabindex="-1">
+                                    任务
+                                </h1>
+                                <p class="page-description">
+                                    管理实时连接、查看运行结果，或将历史任务一键回填到连接工作台。
+                                </p>
+                            </div>
+                            <div class="heading-actions">
+                                <button
+                                    class="button button-secondary"
+                                    id="prune-tasks"
+                                    type="button"
+                                    disabled
+                                >
+                                    <svg
+                                        class="icon icon-sm"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-trash"></use>
+                                    </svg>
+                                    <span>清理已结束任务</span>
+                                </button>
+                            </div>
+                        </div>
+                        <section
+                            class="panel task-panel"
+                            aria-labelledby="task-list-title"
+                        >
+                            <div class="panel-heading">
+                                <div class="heading-with-status">
+                                    <h2 id="task-list-title">任务列表</h2>
+                                    <span class="live-indicator">
+                                        <span
+                                            class="status-dot running"
+                                            aria-hidden="true"
+                                        ></span>
+                                        实时更新
+                                    </span>
+                                </div>
+                                <span class="log-count" id="task-visible-count"
+                                    >共 0 个任务</span
+                                >
+                            </div>
+                            <div class="view-tools">
+                                <div
+                                    class="pill-group"
+                                    role="group"
+                                    aria-label="任务状态筛选"
+                                >
+                                    <button
+                                        class="filter-pill active"
+                                        data-task-filter="all"
+                                        aria-pressed="true"
+                                        type="button"
+                                    >
+                                        全部
+                                    </button>
+                                    <button
+                                        class="filter-pill"
+                                        data-task-filter="active"
+                                        aria-pressed="false"
+                                        type="button"
+                                    >
+                                        运行中
+                                    </button>
+                                    <button
+                                        class="filter-pill"
+                                        data-task-filter="finished"
+                                        aria-pressed="false"
+                                        type="button"
+                                    >
+                                        已结束
+                                    </button>
+                                    <button
+                                        class="filter-pill"
+                                        data-task-filter="failed"
+                                        aria-pressed="false"
+                                        type="button"
+                                    >
+                                        有错误
+                                    </button>
+                                </div>
+                                <select
+                                    id="task-filter"
+                                    hidden
+                                    aria-hidden="true"
+                                    tabindex="-1"
+                                >
+                                    <option value="all">全部任务</option>
+                                    <option value="active">运行中</option>
+                                    <option value="finished">已结束</option>
+                                    <option value="failed">有错误</option>
+                                </select>
+                                <button
+                                    class="button button-secondary button-compact"
+                                    id="toggle-all-tasks"
+                                    type="button"
+                                >
+                                    全部展开
+                                </button>
+                            </div>
+                            <div id="task-table" class="task-list"></div>
+                        </section>
+                    </section>
+
+                    <section
+                        class="page"
+                        id="page-logs"
+                        aria-labelledby="title-logs"
+                    >
+                        <div class="page-heading">
+                            <div>
+                                <h1 id="title-logs" tabindex="-1">日志</h1>
+                                <p class="page-description">
+                                    按时间正序记录事件流，支持级别过滤、搜索、复制和导出。
+                                </p>
+                            </div>
+                            <div class="heading-actions">
+                                <button
+                                    class="button button-secondary active"
+                                    id="toggle-log-scroll"
+                                    aria-pressed="true"
+                                    type="button"
+                                >
+                                    <svg
+                                        class="icon icon-sm"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-pause"></use>
+                                    </svg>
+                                    <span id="toggle-log-scroll-label"
+                                        >暂停滚动</span
+                                    >
+                                </button>
+                                <button
+                                    class="button button-secondary"
+                                    id="copy-logs"
+                                    type="button"
+                                >
+                                    <svg
+                                        class="icon icon-sm"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-copy"></use>
+                                    </svg>
+                                    <span>复制</span>
+                                </button>
+                                <button
+                                    class="button button-secondary"
+                                    id="export-logs"
+                                    type="button"
+                                >
+                                    <svg
+                                        class="icon icon-sm"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-download"></use>
+                                    </svg>
+                                    <span>导出</span>
+                                </button>
+                                <button
+                                    class="button button-secondary"
+                                    id="clear-logs"
+                                    type="button"
+                                >
+                                    <svg
+                                        class="icon icon-sm"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-trash"></use>
+                                    </svg>
+                                    <span>清空</span>
+                                </button>
+                            </div>
+                        </div>
+                        <section
+                            class="panel logs-panel"
+                            aria-labelledby="logs-title"
+                        >
+                            <div class="panel-heading">
+                                <h2 id="logs-title">活动记录</h2>
+                                <span class="log-count" id="log-count"
+                                    >0 条记录</span
+                                >
+                            </div>
+                            <div class="view-tools">
+                                <div
+                                    class="pill-group"
+                                    role="group"
+                                    aria-label="日志级别筛选"
+                                >
+                                    <button
+                                        class="filter-pill active"
+                                        data-log-level="all"
+                                        aria-pressed="true"
+                                        type="button"
+                                    >
+                                        全部
+                                    </button>
+                                    <button
+                                        class="filter-pill"
+                                        data-log-level="warn"
+                                        aria-pressed="false"
+                                        type="button"
+                                    >
+                                        告警与错误
+                                    </button>
+                                    <button
+                                        class="filter-pill"
+                                        data-log-level="error"
+                                        aria-pressed="false"
+                                        type="button"
+                                    >
+                                        仅错误
+                                    </button>
+                                </div>
+                                <label
+                                    class="filter-control search-control"
+                                    for="log-search"
+                                >
+                                    <span class="sr-only">搜索日志</span>
+                                    <input
+                                        id="log-search"
+                                        type="search"
+                                        placeholder="搜索任务 ID、主机或关键字…"
+                                        autocomplete="off"
+                                    />
+                                </label>
+                            </div>
+                            <div class="log-viewer-wrap">
+                                <div
+                                    class="log-list"
+                                    id="log-list"
+                                    tabindex="0"
+                                    aria-label="可滚动的活动记录"
+                                ></div>
+                                <button
+                                    class="log-jump-bottom"
+                                    id="log-jump-bottom"
+                                    type="button"
+                                    hidden
+                                >
+                                    <svg
+                                        class="icon icon-sm"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-chevron-down"></use>
+                                    </svg>
+                                    <span id="log-jump-label">回到底部</span>
+                                </button>
+                            </div>
+                        </section>
+                    </section>
+
+                    <section
+                        class="page"
+                        id="page-settings"
+                        aria-labelledby="title-settings"
+                    >
+                        <div class="page-heading">
+                            <div>
+                                <h1 id="title-settings" tabindex="-1">设置</h1>
+                                <p class="page-description">
+                                    设置保存在运行 SSH Proxy
+                                    的设备上。命令行参数始终优先于文件配置。
+                                </p>
+                            </div>
+                            <span
+                                class="dirty-badge"
+                                id="settings-dirty-badge"
+                                hidden
+                            >
+                                有未保存更改
+                            </span>
+                        </div>
+                        <form id="settings-form" autocomplete="off" inert>
+                            <section
+                                class="panel settings-group"
+                                aria-labelledby="settings-logging-title"
+                            >
+                                <div class="panel-heading">
+                                    <h2 id="settings-logging-title">
+                                        日志与诊断
+                                    </h2>
+                                </div>
+                                <div class="settings-fields">
+                                    <label class="field">
+                                        <span>日志等级</span>
+                                        <select id="log-level" name="log-level">
+                                            <option value="debug">
+                                                debug · 调试
+                                            </option>
+                                            <option value="info" selected>
+                                                info · 信息
+                                            </option>
+                                            <option value="warn">
+                                                warn · 警告
+                                            </option>
+                                            <option value="error">
+                                                error · 错误
+                                            </option>
+                                            <option value="off">
+                                                off · 关闭
+                                            </option>
+                                        </select>
+                                    </label>
+                                    <p class="form-footnote">
+                                        日志等级同时控制日志页的历史记录、实时推送和文件写入。文件日志追加写入配置文件同目录下的
+                                        ssh-proxy.log。
+                                    </p>
+                                </div>
+                            </section>
+
+                            <section
+                                class="panel settings-group"
+                                aria-labelledby="settings-ssh-title"
+                            >
+                                <div class="panel-heading">
+                                    <h2 id="settings-ssh-title">
+                                        SSH 默认路径
+                                    </h2>
+                                </div>
+                                <div class="settings-fields">
+                                    <div class="field-grid">
+                                        <label class="field">
+                                            <span
+                                                >已知主机文件（known_hosts）</span
+                                            >
+                                            <input
+                                                id="default-known-hosts"
+                                                name="default-known-hosts"
+                                                placeholder="~/.ssh/known_hosts"
+                                                autocapitalize="none"
+                                                spellcheck="false"
+                                            />
+                                        </label>
+                                        <label class="field">
+                                            <span>SSH 私钥文件</span>
+                                            <input
+                                                id="default-identity"
+                                                name="default-identity"
+                                                placeholder="~/.ssh/id_ed25519"
+                                                autocapitalize="none"
+                                                spellcheck="false"
+                                            />
+                                        </label>
+                                    </div>
+                                    <p class="form-footnote">
+                                        ~/.ssh/config
+                                        中的主机专用路径优先于这里的全局默认路径。
+                                    </p>
+                                </div>
+                            </section>
+
+                            <section
+                                class="panel settings-group"
+                                aria-labelledby="settings-retry-title"
+                            >
+                                <div class="panel-heading">
+                                    <h2 id="settings-retry-title">
+                                        自动重连策略
+                                    </h2>
+                                </div>
+                                <div class="settings-fields">
+                                    <div class="field-grid">
+                                        <div class="field">
+                                            <label for="retry">重试次数</label>
+                                            <select id="retry" name="retry">
+                                                <option value="on">
+                                                    无限重试
+                                                </option>
+                                                <option value="off">
+                                                    关闭重试
+                                                </option>
+                                                <option value="count">
+                                                    指定次数
+                                                </option>
+                                            </select>
+                                            <input
+                                                id="retry-count"
+                                                name="retry-count"
+                                                aria-label="最多重试次数"
+                                                type="number"
+                                                inputmode="numeric"
+                                                min="0"
+                                                max="4294967295"
+                                                placeholder="最多重试次数"
+                                                required
+                                                disabled
+                                                hidden
+                                            />
+                                        </div>
+                                        <div class="field">
+                                            <label for="retry-delay"
+                                                >每次重试等待时长</label
+                                            >
+                                            <select
+                                                id="retry-delay"
+                                                name="retry-delay"
+                                            >
+                                                <option value="auto">
+                                                    自动，最长 60 秒
+                                                </option>
+                                                <option value="seconds">
+                                                    固定秒数
+                                                </option>
+                                            </select>
+                                            <input
+                                                id="retry-seconds"
+                                                name="retry-seconds"
+                                                aria-label="每次等待秒数"
+                                                type="number"
+                                                inputmode="numeric"
+                                                min="1"
+                                                max="4294967295"
+                                                placeholder="每次等待秒数"
+                                                required
+                                                disabled
+                                                hidden
+                                            />
+                                        </div>
+                                    </div>
+                                    <p class="form-footnote">
+                                        自动重试适用于发布和访问服务。稳定连接
+                                        30 秒后重试计数清零。
+                                    </p>
+                                </div>
+                            </section>
+
+                            <section
+                                class="panel settings-group"
+                                aria-labelledby="settings-web-title"
+                            >
+                                <div class="panel-heading">
+                                    <h2 id="settings-web-title">
+                                        Web 控制台与安全
+                                    </h2>
+                                </div>
+                                <div class="settings-fields">
+                                    <div class="field-grid">
+                                        <label class="field">
+                                            <span>Web 端口</span>
+                                            <input
+                                                id="web-port"
+                                                name="web-port"
+                                                type="number"
+                                                inputmode="numeric"
+                                                min="0"
+                                                max="65535"
+                                                value="8787"
+                                                required
+                                            />
+                                        </label>
+                                        <label class="field">
+                                            <span>Web 监听地址</span>
+                                            <input
+                                                id="web-host"
+                                                name="web-host"
+                                                value="127.0.0.1"
+                                                autocapitalize="none"
+                                                spellcheck="false"
+                                                readonly
+                                            />
+                                        </label>
+                                    </div>
+                                    <label class="web-unsafe-option">
+                                        <input
+                                            id="web-unsafe"
+                                            name="web-unsafe"
+                                            type="checkbox"
+                                        />
+                                        <span
+                                            >启用
+                                            unsafe，允许修改监听地址和认证设置</span
+                                        >
+                                    </label>
+                                    <div
+                                        class="warning-callout"
+                                        id="web-unsafe-warning"
+                                        hidden
+                                    >
+                                        <svg
+                                            class="icon icon-sm"
+                                            aria-hidden="true"
+                                        >
+                                            <use
+                                                href="#icon-alert-triangle"
+                                            ></use>
+                                        </svg>
+                                        <span>
+                                            已启用 unsafe
+                                            模式：若监听非本机地址或关闭 token
+                                            认证，请确保仅处于可信内网或受 TLS
+                                            反向代理保护。
+                                        </span>
+                                    </div>
+                                    <label class="web-unsafe-option">
+                                        <input
+                                            id="web-disable-auth"
+                                            name="web-disable-auth"
+                                            type="checkbox"
+                                            disabled
+                                        />
+                                        <span>关闭 Web token 认证</span>
+                                    </label>
+                                    <p class="form-footnote">
+                                        Web 监听与认证设置在下次启动时生效。端口
+                                        0 表示自动分配。
+                                    </p>
+                                </div>
+                            </section>
+
+                            <div class="settings-submit-bar">
+                                <button
+                                    class="button button-primary"
+                                    id="save-settings"
+                                    type="submit"
+                                    disabled
+                                >
+                                    <svg
+                                        class="icon icon-sm"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-check"></use>
+                                    </svg>
+                                    <span>保存全局设置</span>
+                                </button>
+                            </div>
+                        </form>
+                        <section
+                            class="panel info-panel"
+                            aria-labelledby="local-title"
+                        >
+                            <div class="info-row">
+                                <div>
+                                    <h2 id="local-title">安全说明</h2>
+                                    <p>
+                                        SSH
+                                        身份验证与主机指纹确认由每个任务独立在内存态完成，所有连接口令不会被持久化到本地设置或预设文件中。
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+                </div>
+                <footer class="footer-bar">
+                    <span>SSH Proxy</span><span>本地嵌入式控制台</span>
+                </footer>
+            </main>
+        </div>
+
+        <dialog
+            id="auth-dialog"
+            class="auth-dialog"
+            aria-labelledby="auth-title"
+            aria-describedby="auth-context auth-copy"
+        >
+            <form method="dialog" class="dialog-card" id="auth-form">
+                <div class="dialog-symbol" id="auth-symbol" aria-hidden="true">
+                    <svg class="icon icon-lg">
+                        <use href="#icon-lock"></use>
+                    </svg>
+                </div>
+                <h2 id="auth-title">需要验证身份</h2>
+                <p class="auth-context" id="auth-context"></p>
+                <p class="dialog-copy" id="auth-copy"></p>
+                <div id="auth-fields" class="auth-fields"></div>
+                <div class="dialog-actions">
+                    <button
+                        class="button button-secondary"
+                        id="auth-cancel"
+                        value="cancel"
+                        type="button"
+                    >
+                        取消
+                    </button>
+                    <button
+                        class="button button-primary"
+                        id="auth-submit"
+                        value="default"
+                        type="submit"
+                    >
+                        <span id="auth-submit-label">确认并继续</span>
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="#icon-arrow-right"></use>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog
+            id="confirm-dialog"
+            class="auth-dialog confirm-dialog"
+            aria-labelledby="confirm-title"
+            aria-describedby="confirm-copy"
+        >
+            <form method="dialog" class="dialog-card" id="confirm-form">
+                <div class="dialog-symbol danger-symbol" aria-hidden="true">
+                    <svg class="icon icon-lg">
+                        <use href="#icon-alert-triangle"></use>
+                    </svg>
+                </div>
+                <h2 id="confirm-title">确认此操作</h2>
+                <p class="dialog-copy" id="confirm-copy"></p>
+                <div class="dialog-actions">
+                    <button
+                        class="button button-secondary"
+                        id="confirm-cancel"
+                        type="button"
+                    >
+                        返回
+                    </button>
+                    <button
+                        class="button button-danger"
+                        id="confirm-submit"
+                        type="submit"
+                    >
+                        确认
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog
+            id="preset-dialog"
+            class="auth-dialog"
+            aria-labelledby="preset-dialog-title"
+        >
+            <form method="dialog" class="dialog-card" id="preset-form">
+                <div class="dialog-symbol" aria-hidden="true">
+                    <svg class="icon icon-lg">
+                        <use href="#icon-bookmark"></use>
+                    </svg>
+                </div>
+                <h2 id="preset-dialog-title">保存连接预设</h2>
+                <p class="dialog-copy">
+                    将当前中继与端口映射参数保存为浏览器本地预设，方便下次一键回填或启动。
+                </p>
+                <div class="auth-fields">
+                    <label class="auth-field">
+                        <span>预设名称</span>
+                        <input
+                            id="preset-name-input"
+                            class="auth-input"
+                            placeholder="例如：生产库本地映射"
+                            maxlength="64"
+                            required
+                        />
+                    </label>
+                </div>
+                <div class="dialog-actions">
+                    <button
+                        class="button button-secondary"
+                        id="preset-cancel"
+                        type="button"
+                    >
+                        取消
+                    </button>
+                    <button
+                        class="button button-primary"
+                        id="preset-submit"
+                        type="submit"
+                    >
+                        保存预设
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <script type="module" src="/assets/scripts/app.js"></script>
+    </body>
+</html>

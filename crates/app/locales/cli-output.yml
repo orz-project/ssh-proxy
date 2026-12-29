@@ -1,0 +1,349 @@
+_version: 2
+cli.output.starting_publish:
+    zh: "正在发布"
+    en: "Starting publication"
+cli.output.starting_connect:
+    zh: "正在连接"
+    en: "Starting connection"
+cli.output.starting_list:
+    zh: "正在查询会话"
+    en: "Listing sessions"
+cli.output.starting_kill:
+    zh: "正在停止会话"
+    en: "Stopping sessions"
+cli.output.starting_speed:
+    zh: "正在测速"
+    en: "Running speed test"
+cli.output.starting_agent_check:
+    zh: "正在检查代理"
+    en: "Checking relay agent"
+cli.output.starting_agent_install:
+    zh: "正在安装代理"
+    en: "Installing relay agent"
+cli.output.runtime_parameters:
+    zh: "运行参数"
+    en: "Runtime parameters"
+cli.output.speed_complete:
+    zh: "测速完成"
+    en: "Speed test complete"
+cli.output.current_config:
+    zh: "当前配置"
+    en: "Effective configuration"
+cli.output.default_config:
+    zh: "当前配置（均为默认值）"
+    en: "Effective configuration (all defaults)"
+cli.output.route:
+    zh: "路由"
+    en: "Route"
+cli.output.note:
+    zh: "说明"
+    en: "Note"
+cli.output.guidance:
+    zh: "指引"
+    en: "Guide"
+cli.output.scope:
+    zh: "范围"
+    en: "Scope"
+cli.output.mode:
+    zh: "模式"
+    en: "Mode"
+cli.output.config_path:
+    zh: "配置文件"
+    en: "Config file"
+cli.output.log_path:
+    zh: "日志文件"
+    en: "Log file"
+cli.output.jump_auth:
+    zh: "跳板认证"
+    en: "Jump auth"
+cli.output.known_hosts:
+    zh: "已知主机"
+    en: "Known hosts"
+cli.output.relay_agent_installed_up_to_date:
+    zh: "中继代理已安装，已是最新"
+    en: "Relay agent installed, up to date"
+cli.output.relay_agent_installed_update_available:
+    zh: "中继代理已安装，可更新"
+    en: "Relay agent installed, update available"
+cli.output.relay_agent_not_installed:
+    zh: "中继代理未安装"
+    en: "Relay agent not installed"
+cli.output.relay_agent_installed:
+    zh: "中继代理已安装"
+    en: "Relay agent installed"
+cli.output.relay_agent_updated:
+    zh: "中继代理已更新"
+    en: "Relay agent updated"
+cli.output.route_publish:
+    zh: "中继 %{relay} → 目标 %{target}"
+    en: "Relay %{relay} → Target %{target}"
+cli.output.route_connect:
+    zh: "本机 %{local} → 代理端口 %{port}"
+    en: "Local %{local} → Proxy port %{port}"
+cli.output.list_publish_heading:
+    zh: "发布  代理端口 %{port} → 目标 %{target}"
+    en: "Publish  Proxy port %{port} → Target %{target}"
+cli.output.list_connect_heading:
+    zh: "访问  代理端口 %{port} → 本机 %{local}"
+    en: "Connect  Proxy port %{port} → Local %{local}"
+cli.output.path_label:
+    zh: "路径"
+    en: "Path"
+cli.output.configuration_file:
+    zh: "配置文件"
+    en: "Configuration file"
+cli.output.effective_config:
+    zh: "生效配置含命令行覆盖，不会写回文件"
+    en: "Effective settings include CLI overrides; no file is changed"
+cli.output.task:
+    zh: "任务"
+    en: "Task"
+cli.output.authentication_task:
+    zh: "认证任务"
+    en: "Authentication task"
+cli.output.publish:
+    zh: "发布"
+    en: "Publish"
+cli.output.connect:
+    zh: "访问"
+    en: "Connect"
+cli.output.list_sessions:
+    zh: "查询会话"
+    en: "List sessions"
+cli.output.stop_sessions:
+    zh: "停止会话"
+    en: "Stop sessions"
+cli.output.session:
+    zh: "会话"
+    en: "Session"
+cli.output.all_sessions_for_this_account:
+    zh: "当前账号全部会话"
+    en: "All sessions for this account"
+cli.output.speed_test:
+    zh: "测速"
+    en: "Speed test"
+cli.output.local_publisher:
+    zh: "本机 ↔ 发布端"
+    en: "Local ↔ publisher"
+cli.output.local_relay:
+    zh: "本机 ↔ 中继"
+    en: "Local ↔ relay"
+cli.output.check_agent:
+    zh: "检查代理"
+    en: "Check agent"
+cli.output.install_agent:
+    zh: "安装代理"
+    en: "Install agent"
+cli.output.jump:
+    zh: "跳板"
+    en: "Jump"
+cli.output.connect_timeout:
+    zh: "连接超时"
+    en: "Connect timeout"
+cli.output.agent_path_auto:
+    zh: "自动查找托管目录及 PATH"
+    en: "Auto-detect managed directory and PATH"
+cli.output.agent_path:
+    zh: "代理路径"
+    en: "Agent path"
+cli.output.off:
+    zh: "关闭"
+    en: "Off"
+cli.output.unlimited:
+    zh: "无限重试"
+    en: "Unlimited"
+cli.output.retry_auto:
+    zh: "自动退避，最长 60 s"
+    en: "Auto backoff, up to 60 s"
+cli.output.retry:
+    zh: "重试"
+    en: "Retry"
+cli.output.publication_ready:
+    zh: "发布已就绪"
+    en: "Publication ready"
+cli.output.relay:
+    zh: "中继"
+    en: "Relay"
+cli.output.target:
+    zh: "目标"
+    en: "Target"
+cli.output.connection_ready:
+    zh: "访问已就绪"
+    en: "Connection ready"
+cli.output.local:
+    zh: "本机"
+    en: "Local"
+cli.output.proxy_port:
+    zh: "代理端口"
+    en: "Proxy port"
+cli.output.file_log:
+    zh: "文件日志"
+    en: "File log"
+cli.output.auto:
+    zh: "自动"
+    en: "Auto"
+cli.output.private_key:
+    zh: "私钥"
+    en: "Private key"
+cli.output.password_interactive:
+    zh: "密码 / 交互认证"
+    en: "Password / interactive"
+cli.output.authentication:
+    zh: "认证方式"
+    en: "Authentication"
+cli.output.identity_file:
+    zh: "私钥文件"
+    en: "Identity file"
+cli.output.no_matching_active_sessions:
+    zh: "没有匹配的运行中会话"
+    en: "No matching active sessions"
+cli.output.generation:
+    zh: "代次"
+    en: "Generation"
+cli.output.upload_data:
+    zh: "上传数据"
+    en: "Upload data"
+cli.output.download_data:
+    zh: "下载数据"
+    en: "Download data"
+cli.output.installed:
+    zh: "已安装"
+    en: "installed"
+cli.output.not_installed:
+    zh: "未安装"
+    en: "not installed"
+cli.output.up_to_date:
+    zh: "，已是最新"
+    en: ", up to date"
+cli.output.update_available:
+    zh: "，可更新"
+    en: ", update available"
+cli.output.relay_agent:
+    zh: "中继代理"
+    en: "Relay agent "
+cli.output.path:
+    zh: "路径"
+    en: "Path"
+cli.output.version:
+    zh: "版本"
+    en: "Version"
+cli.output.management:
+    zh: "管理方式"
+    en: "Management"
+cli.output.automatic:
+    zh: "自动管理"
+    en: "Automatic"
+cli.output.manual:
+    zh: "手动管理"
+    en: "Manual"
+cli.output.agent_install_hint:
+    zh: "使用 agent install 安装，或用 --relay-agent-path 指定已有代理"
+    en: "Use agent install, or --relay-agent-path for an existing agent"
+cli.output.updated:
+    zh: "已更新"
+    en: "updated"
+cli.output.no_active_sessions:
+    zh: "没有运行中的会话"
+    en: "No active sessions"
+cli.output.device:
+    zh: "设备"
+    en: "Device"
+cli.output.unknown:
+    zh: "未知"
+    en: "Unknown"
+cli.output.started:
+    zh: "启动"
+    en: "Started"
+cli.output.speed_port:
+    zh: "测速端口"
+    en: "Speed port"
+cli.output.instance:
+    zh: "实例"
+    en: "Instance"
+cli.output.port_conflict:
+    zh: "代理端口已被占用"
+    en: "Proxy port is already in use"
+cli.output.reclaim_denied:
+    zh: "正在等待旧会话释放代理端口"
+    en: "Waiting for the old session to release the proxy port"
+cli.output.agent_missing:
+    zh: "中继代理尚未安装"
+    en: "Relay agent is not installed"
+cli.output.agent_asset_missing:
+    zh: "没有适用于此中继的内置代理"
+    en: "No embedded agent matches this relay"
+cli.output.missing_relay:
+    zh: "请用 --relay 指定 SSH 主机别名或地址"
+    en: "Specify an SSH host or alias with --relay"
+cli.output.output_worker_stopped:
+    zh: "命令输出线程已停止"
+    en: "Command output worker stopped"
+cli.output.output_blocked:
+    zh: "命令输出已阻塞"
+    en: "Command output is blocked"
+cli.output.output_timeout:
+    zh: "等待命令输出超时"
+    en: "Timed out waiting for command output"
+cli.output.status_worker_start:
+    zh: "无法启动状态输出线程 %{error}"
+    en: "Cannot start the status output worker: %{error}"
+cli.output.output_worker_start:
+    zh: "无法启动命令输出线程 %{error}"
+    en: "Cannot start the command output worker: %{error}"
+cli.output.log_open:
+    zh: "无法打开日志文件 %{error}"
+    en: "Cannot open the log file: %{error}"
+cli.output.output_failure:
+    zh: "命令输出失败 %{error}"
+    en: "Command output failed: %{error}"
+cli.output.state_reason:
+    zh: "%{state}（%{reason}）"
+    en: "%{state} (%{reason})"
+cli.output.retry_delay:
+    zh: "，%{seconds} 秒后重试"
+    en: ", retrying in %{seconds} s"
+cli.output.retry_count_one:
+    zh: "最多 %{count} 次"
+    en: "Up to %{count} retry"
+cli.output.retry_count_many:
+    zh: "最多 %{count} 次"
+    en: "Up to %{count} retries"
+cli.output.stopped_one:
+    zh: "已停止 %{count} 个会话"
+    en: "Stopped %{count} session"
+cli.output.stopped_many:
+    zh: "已停止 %{count} 个会话"
+    en: "Stopped %{count} sessions"
+cli.output.upload:
+    zh: "上传"
+    en: "Upload"
+cli.output.download:
+    zh: "下载"
+    en: "Download"
+cli.output.rtt:
+    zh: "往返延迟"
+    en: "RTT"
+cli.output.jitter:
+    zh: "抖动"
+    en: "Jitter"
+cli.output.transfer_one:
+    zh: "%{bytes} 字节，耗时 %{elapsed_ms} ms"
+    en: "%{bytes} byte in %{elapsed_ms} ms"
+cli.output.transfer_many:
+    zh: "%{bytes} 字节，耗时 %{elapsed_ms} ms"
+    en: "%{bytes} bytes in %{elapsed_ms} ms"
+cli.output.sessions_one:
+    zh: "%{count} 个会话（发布 %{published} / 访问 %{connected}）"
+    en: "%{count} session (publish %{published} / connect %{connected})"
+cli.output.sessions_many:
+    zh: "%{count} 个会话（发布 %{published} / 访问 %{connected}）"
+    en: "%{count} sessions (publish %{published} / connect %{connected})"
+cli.output.connection_limit:
+    zh: "本地访问连接数已达上限（%{limit}）"
+    en: "Local access connection limit (%{limit}) reached"
+cli.output.agent_explicit_path:
+    zh: "内置代理使用托管路径；指定 --relay-agent-path 时需提供本地代理文件"
+    en: "Embedded agent uses the managed path; provide a local file when --relay-agent-path is specified"
+cli.output.agent_relay_probe:
+    zh: "无法检测中继平台和主目录；用 --relay-agent-path 指定已安装的代理"
+    en: "Unable to detect relay platform and home directory; specify --relay-agent-path to use an installed agent"

@@ -1,0 +1,30 @@
+# Server startup diagnostics and terminal output only; browser text is unchanged.
+_version: 2
+
+web.cli.start_error:
+    zh: "无法启动 Web 控制台：%{error}"
+    en: "Cannot start the Web console: %{error}"
+
+web.cli.session_key_error:
+    zh: "无法生成本地 Web 会话密钥"
+    en: "Cannot generate the local Web session key"
+
+web.cli.address_error:
+    zh: "无法读取 Web 控制台地址：%{error}"
+    en: "Cannot read the Web console address: %{error}"
+
+web.cli.started:
+    zh: "Web 控制台已启动"
+    en: "Web console started"
+
+web.cli.listen_address_label:
+    zh: "监听地址"
+    en: "Listen address"
+
+web.cli.console_url_label:
+    zh: "访问地址"
+    en: "Console URL"
+
+web.cli.stopped_error:
+    zh: "Web 控制台已停止：%{error}"
+    en: "Web console stopped: %{error}"

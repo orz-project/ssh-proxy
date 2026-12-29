@@ -1,0 +1,525 @@
+_version: 2
+
+cli.help.commands.ssh-proxy.about:
+    zh: "通过 SSH 中继发布和访问 TCP 服务"
+    en: "Publish and access TCP services through an SSH relay"
+
+cli.help.commands.ssh-proxy.after:
+    zh: |-
+        退出码
+            0 成功，1 操作失败，2 参数错误，130 中断，143 SIGTERM
+    en: |-
+        Exit codes
+            0 success, 1 operation failed, 2 invalid arguments, 130 interrupted, 143 SIGTERM
+
+cli.help.commands.interactive.about:
+    zh: "进入内置交互提示符，支持 Tab 补全"
+    en: "Enter the built-in command prompt with Tab completion"
+
+cli.help.commands.interactive.after:
+    zh: |-
+        示例
+            ssh-proxy interactive
+            ssh-proxy interactive --relay office --config ./config.json
+
+        说明
+            支持 Windows、Linux 和 Android；需要交互终端。
+            按 Tab 补全子命令、选项、固定值或本地路径。
+            按 ↑/↓ 浏览本次会话最近 500 条命令；不记录认证输入。
+            全局选项作为会话默认值，可在每条命令中覆盖。
+    en: |-
+        Examples
+            ssh-proxy interactive
+            ssh-proxy interactive --relay office --config ./config.json
+
+        Notes
+            Available on Windows, Linux and Android; requires an interactive terminal.
+            Press Tab to complete subcommands, options, fixed values or local paths.
+            Use Up/Down to browse up to 500 commands in this session; authentication input is not recorded.
+            Global options set session defaults; individual commands can override them.
+
+cli.help.commands.web.about:
+    zh: "启动本地 Web 控制台"
+    en: "Start the local Web console"
+
+cli.help.commands.web.after:
+    zh: |-
+        示例
+            ssh-proxy web
+            ssh-proxy web --port 9000 --config ./config.json
+            ssh-proxy web --unsafe --disable-auth --host 0.0.0.0 --port 9000
+
+        说明
+            --host/--disable-auth 需 --unsafe 或配置 unsafe=true。
+    en: |-
+        Examples
+            ssh-proxy web
+            ssh-proxy web --port 9000 --config ./config.json
+            ssh-proxy web --unsafe --disable-auth --host 0.0.0.0 --port 9000
+
+        Notes
+            --host/--disable-auth require --unsafe or config unsafe=true.
+
+cli.help.commands.publish.about:
+    zh: "将 TCP 服务发布到固定代理端口"
+    en: "Publish a TCP service on a fixed proxy port"
+
+cli.help.commands.publish.after:
+    zh: |-
+        示例
+            ssh-proxy publish --relay office --local 8080 --proxy-port 9000
+            ssh-proxy publish --relay alice@relay.example:2222 --local server:8080 --proxy-port 9000
+
+        说明
+            首次安装托管代理需确认，--install-agent 可预先授权。
+            SHA-256 不匹配时自动更新；非默认路径由用户手动管理。
+    en: |-
+        Examples
+            ssh-proxy publish --relay office --local 8080 --proxy-port 9000
+            ssh-proxy publish --relay alice@relay.example:2222 --local server:8080 --proxy-port 9000
+
+        Notes
+            First managed-agent installation asks for consent; --install-agent approves it in advance.
+            Managed agents are updated when their SHA-256 differs; agents at non-default paths are managed manually.
+
+cli.help.commands.connect.about:
+    zh: "通过本地端口访问已发布的服务"
+    en: "Access a published service through a local port"
+
+cli.help.commands.connect.after:
+    zh: |-
+        示例
+            ssh-proxy connect --relay office --local 18080 --proxy-port 9000
+            ssh-proxy connect --relay alice@relay.example:2222 --local "[::1]:18080" --proxy-port 9000
+    en: |-
+        Examples
+            ssh-proxy connect --relay office --local 18080 --proxy-port 9000
+            ssh-proxy connect --relay alice@relay.example:2222 --local "[::1]:18080" --proxy-port 9000
+
+cli.help.commands.list.about:
+    zh: "列出当前 SSH 账号下的中继会话"
+    en: "List relay sessions for this SSH account"
+
+cli.help.commands.list.after:
+    zh: |-
+        示例
+            ssh-proxy list --relay office
+            ssh-proxy list --relay office --json
+    en: |-
+        Examples
+            ssh-proxy list --relay office
+            ssh-proxy list --relay office --json
+
+cli.help.commands.kill.about:
+    zh: "停止当前 SSH 账号下的中继会话"
+    en: "Stop relay sessions for this SSH account"
+
+cli.help.commands.kill.after:
+    zh: |-
+        示例
+            ssh-proxy kill --relay office --proxy-port 9000
+            ssh-proxy kill --relay office --session sess-1234
+            ssh-proxy kill --relay office --all
+
+        说明
+            --proxy-port、--session、--all 必须且只能选一个。
+    en: |-
+        Examples
+            ssh-proxy kill --relay office --proxy-port 9000
+            ssh-proxy kill --relay office --session sess-1234
+            ssh-proxy kill --relay office --all
+
+        Notes
+            Choose exactly one scope: --proxy-port, --session or --all.
+
+cli.help.commands.speed.about:
+    zh: "测量上下行速率、往返延迟和抖动"
+    en: "Measure upload/download throughput, round-trip latency and jitter"
+
+cli.help.commands.speed.after:
+    zh: |-
+        测到中继服务器
+            ssh-proxy speed --relay office
+
+        经中继服务器测到发布端
+            ssh-proxy speed --relay office --proxy-port 9000 --json
+    en: |-
+        Measure to the relay server
+            ssh-proxy speed --relay office
+
+        Measure to the publisher through the relay server
+            ssh-proxy speed --relay office --proxy-port 9000 --json
+
+cli.help.commands.config.about:
+    zh: "查看本地配置"
+    en: "View local configuration"
+
+cli.help.commands.config.after:
+    zh: |-
+        示例
+            ssh-proxy config show
+            ssh-proxy config show --json
+    en: |-
+        Examples
+            ssh-proxy config show
+            ssh-proxy config show --json
+
+cli.help.commands.show.about:
+    zh: "显示生效配置及文件路径"
+    en: "Show effective configuration and its file path"
+
+cli.help.commands.show.after:
+    zh: |-
+        示例
+            ssh-proxy config show --config ./config.json
+            ssh-proxy config show --json
+    en: |-
+        Examples
+            ssh-proxy config show --config ./config.json
+            ssh-proxy config show --json
+
+cli.help.commands.agent.about:
+    zh: "检查或安装中继代理"
+    en: "Check or install the relay agent"
+
+cli.help.commands.agent.after:
+    zh: |-
+        示例
+            ssh-proxy agent install --relay office
+            ssh-proxy agent check --relay office
+    en: |-
+        Examples
+            ssh-proxy agent install --relay office
+            ssh-proxy agent check --relay office
+
+cli.help.commands.check.about:
+    zh: "检查中继代理状态和版本"
+    en: "Check the relay agent status and version"
+
+cli.help.commands.check.after:
+    zh: |-
+        示例
+            ssh-proxy agent check --relay office --relay-agent-path ./ssh-proxy-agent --json
+
+        说明
+            默认先检查中继用户的 ~/.ssh-proxy/bin，再检查远端 PATH。
+            --verbose 显示管理方式和 SHA-256。
+    en: |-
+        Examples
+            ssh-proxy agent check --relay office --relay-agent-path ./ssh-proxy-agent --json
+
+        Notes
+            Defaults to the relay user's ~/.ssh-proxy/bin, then the remote PATH.
+            --verbose shows management details and SHA-256.
+
+cli.help.commands.install.about:
+    zh: "通过 SFTP 安装并校验中继代理"
+    en: "Install and verify the relay agent via SFTP"
+
+cli.help.commands.install.after:
+    zh: |-
+        示例
+            ssh-proxy agent install --relay office
+            ssh-proxy agent install ./build/ssh-proxy-agent --relay office --relay-agent-path ./ssh-proxy-agent
+
+        说明
+            省略 AGENT_FILE 时，将内置代理安装到中继用户的 ~/.ssh-proxy/bin。
+            指定 AGENT_FILE 时，需用 --relay-agent-path 指定远端安装路径。
+            POSIX 远端安装路径必须包含 /，支持相对路径和绝对路径。
+            校验 SHA-256 后原子替换远端程序。
+    en: |-
+        Examples
+            ssh-proxy agent install --relay office
+            ssh-proxy agent install ./build/ssh-proxy-agent --relay office --relay-agent-path ./ssh-proxy-agent
+
+        Notes
+            Omit AGENT_FILE to install the embedded agent into the relay user's ~/.ssh-proxy/bin.
+            With AGENT_FILE, use --relay-agent-path to specify the remote installation path.
+            POSIX remote installation paths must contain /; relative and absolute paths are supported.
+            SHA-256 is verified before atomically replacing the remote executable.
+
+cli.help.arguments.relay:
+    zh: "中继 SSH 地址 [用户@]主机[:端口] 或 SSH 别名"
+    en: "Relay SSH address [user@]host[:port] or SSH alias"
+
+cli.help.arguments.identity:
+    zh: "仅用指定私钥认证"
+    en: "Use only this private key for authentication"
+
+cli.help.arguments.known_hosts:
+    zh: "验证服务器身份的本地 known_hosts 文件"
+    en: "Local known_hosts file for server identity verification"
+
+cli.help.arguments.password:
+    zh: "交互输入密码或验证码"
+    en: "Prompt for a password or verification code"
+
+cli.help.arguments.retry:
+    zh: "publish/connect 重试：on 无限，off/0 关闭，N 限制次数"
+    en: "Retry publish/connect: on forever, off/0 never, N retries"
+
+cli.help.arguments.retry_delay:
+    zh: "重试间隔：正整数秒，或 auto 自动退避"
+    en: "Retry delay: positive integer seconds, or auto backoff"
+
+cli.help.arguments.log_level:
+    zh: "日志等级：debug/info/warn/error/off"
+    en: "Log level: debug/info/warn/error/off"
+
+cli.help.arguments.config:
+    zh: "本地 JSON 配置文件"
+    en: "Local JSON config file"
+
+cli.help.arguments.agent_path:
+    zh: "中继服务器上的代理路径，如 ./ssh-proxy-agent"
+    en: "Relay agent path, e.g. ./ssh-proxy-agent"
+
+cli.help.arguments.json:
+    zh: "输出 JSON Lines"
+    en: "Output JSON Lines"
+
+cli.help.arguments.verbose:
+    zh: "显示连接配置、全部阶段和详细结果"
+    en: "Show connection config, all stages and detailed results"
+
+cli.help.arguments.session:
+    zh: "停止指定会话 ID"
+    en: "Stop this session ID"
+
+cli.help.arguments.all:
+    zh: "停止当前 SSH 账号下全部中继会话"
+    en: "Stop all sessions for this SSH account"
+
+cli.help.arguments.port:
+    zh: "Web HTTP 端口；0 自动分配"
+    en: "Web HTTP port; 0 selects a free port"
+
+cli.help.arguments.host:
+    zh: "Web 监听地址；需启用 unsafe"
+    en: "Web listen address; requires unsafe mode"
+
+cli.help.arguments.unsafe_mode:
+    zh: "允许使用不安全选项"
+    en: "Allow the use of unsafe options"
+
+cli.help.arguments.disable_auth:
+    zh: "关闭 Web token 认证；需启用 --unsafe"
+    en: "Disable Web token authentication; requires --unsafe"
+
+cli.help.arguments.publish_local:
+    zh: "目标服务地址；只写端口时，主机默认为 127.0.0.1"
+    en: "Target service address; a port alone uses 127.0.0.1"
+
+cli.help.arguments.install_agent:
+    zh: "预先同意首次安装内置中继代理"
+    en: "Approve first embedded relay agent installation in advance"
+
+cli.help.arguments.device:
+    zh: "list 中显示的设备名称"
+    en: "Device name shown by list"
+
+cli.help.arguments.connect_local:
+    zh: "本地监听地址；只写端口时，主机默认为 127.0.0.1"
+    en: "Local listen address; a port alone uses 127.0.0.1"
+
+cli.help.arguments.path:
+    zh: "与中继操作系统和 CPU 架构匹配的本地代理程序"
+    en: "Local agent executable matching the relay OS and CPU architecture"
+
+cli.help.arguments.publish_relay_port:
+    zh: "中继在 127.0.0.1 上监听的固定代理端口"
+    en: "Fixed proxy port on the relay's 127.0.0.1"
+
+cli.help.arguments.connect_relay_port:
+    zh: "发布端的代理端口，可用 list 查询"
+    en: "Publisher's proxy port; find it with list"
+
+cli.help.arguments.kill_relay_port:
+    zh: "停止指定代理端口关联的会话"
+    en: "Stop sessions associated with this proxy port"
+
+cli.help.arguments.speed_relay_port:
+    zh: "发布端的代理端口；省略时测到中继服务器"
+    en: "Publisher's proxy port; omit to measure to the relay"
+
+# Clap's all-args includes headings in subcommands, positionals, options, then
+# custom-heading order. Individual list placeholders omit those headings.
+cli.help.template:
+    zh: |-
+        {before-help}{about-with-newline}
+        用法：{usage}
+
+        {all-args}{after-help}
+    en: |-
+        {before-help}{about-with-newline}
+        Usage: {usage}
+
+        {all-args}{after-help}
+
+cli.help.commands_heading:
+    zh: "命令"
+    en: "Commands"
+
+cli.help.command_value:
+    zh: "命令"
+    en: "COMMAND"
+
+cli.help.arguments_heading:
+    zh: "参数"
+    en: "Arguments"
+
+cli.help.options_heading:
+    zh: "选项"
+    en: "Options"
+
+cli.help.show_help:
+    zh: "显示帮助"
+    en: "Show help"
+
+cli.help.show_version:
+    zh: "显示版本"
+    en: "Show version"
+
+cli.parse.log_level:
+    zh: "日志等级必须为 info、debug、error、warn 或 off"
+    en: "log level must be info, debug, error, warn or off"
+
+cli.parse.local:
+    zh: "请指定端口、主机:端口或 [IPv6]:端口，端口范围为 1–65535"
+    en: "expected PORT, HOST:PORT or [IPv6]:PORT with a port from 1 to 65535"
+
+cli.parse.retry:
+    zh: "retry 必须为 off、on 或非负整数"
+    en: "retry must be off, on, or a non-negative integer"
+
+cli.parse.retry_delay:
+    zh: "retry-delay 必须为 auto 或正整数"
+    en: "retry-delay must be auto or a positive integer"
+
+cli.parse.unsafe_web:
+    zh: "--host 和 --disable-auth 需要启用 unsafe"
+    en: "--host and --disable-auth require unsafe mode"
+
+cli.parse.valid_values:
+    zh: "可选值"
+    en: "Valid values"
+
+cli.parse.available_commands:
+    zh: "可用命令"
+    en: "Available commands"
+
+cli.parse.similar_argument:
+    zh: "相近参数"
+    en: "Similar argument"
+
+cli.parse.similar_command:
+    zh: "相近命令"
+    en: "Similar command"
+
+cli.parse.similar_value:
+    zh: "相近值"
+    en: "Similar value"
+
+cli.parse.required_arguments:
+    zh: "必需参数"
+    en: "Required arguments"
+
+cli.parse.usage_label:
+    zh: "用法"
+    en: "Usage"
+
+cli.parse.argument:
+    zh: "参数"
+    en: "argument"
+
+cli.parse.command:
+    zh: "命令"
+    en: "command"
+
+cli.parse.unknown_argument:
+    zh: "未知参数 '%{argument}'"
+    en: "unknown argument '%{argument}'"
+
+cli.parse.unknown_command:
+    zh: "未知命令 '%{command}'"
+    en: "unknown command '%{command}'"
+
+cli.parse.missing_arguments:
+    zh: |-
+        缺少以下必需参数：
+            %{arguments}
+    en: |-
+        missing required arguments:
+            %{arguments}
+
+cli.parse.missing_argument:
+    zh: "缺少必需参数"
+    en: "missing required argument"
+
+cli.parse.missing_command:
+    zh: "'%{command}' 需要指定子命令"
+    en: "'%{command}' requires a subcommand"
+
+cli.parse.duplicate_argument:
+    zh: "参数 '%{argument}' 不能重复使用"
+    en: "argument '%{argument}' cannot be used more than once"
+
+cli.parse.conflicting_arguments:
+    zh: |-
+        参数 '%{argument}' 不能与以下参数同时使用：
+            %{prior}
+    en: |-
+        argument '%{argument}' cannot be used with:
+            %{prior}
+
+cli.parse.conflicting_argument:
+    zh: "参数 '%{argument}' 与其他指定参数冲突"
+    en: "argument '%{argument}' conflicts with another specified argument"
+
+cli.parse.missing_value:
+    zh: "参数 '%{argument}' 需要提供值"
+    en: "argument '%{argument}' requires a value"
+
+cli.parse.invalid_value:
+    zh: "参数 '%{argument}' 的值 '%{value}' 无效"
+    en: "invalid value '%{value}' for argument '%{argument}'"
+
+cli.parse.invalid_value_detail:
+    zh: "参数 '%{argument}' 的值 '%{value}' 无效：%{source}"
+    en: "invalid value '%{value}' for argument '%{argument}': %{source}"
+
+cli.parse.requires_equals:
+    zh: "参数 '%{argument}' 的值必须使用 = 指定"
+    en: "the value for argument '%{argument}' must use ="
+
+cli.parse.too_many_values:
+    zh: "参数 '%{argument}' 收到多余的值 '%{value}'"
+    en: "argument '%{argument}' received an extra value '%{value}'"
+
+cli.parse.too_few_values:
+    zh: "参数 '%{argument}' 至少需要 %{expected} 个值，但只提供了 %{actual} 个"
+    en: "argument '%{argument}' requires at least %{expected} values but only %{actual} were supplied"
+
+cli.parse.wrong_value_count:
+    zh: "参数 '%{argument}' 需要 %{expected} 个值，但提供了 %{actual} 个"
+    en: "argument '%{argument}' requires %{expected} values but %{actual} were supplied"
+
+cli.parse.invalid_utf8:
+    zh: "参数包含无效的 UTF-8 文本"
+    en: "arguments contain invalid UTF-8 text"
+
+cli.parse.read_failure:
+    zh: "无法读取参数"
+    en: "cannot read arguments"
+
+cli.parse.read_failure_detail:
+    zh: "无法读取参数：%{source}"
+    en: "cannot read arguments: %{source}"
+
+cli.parse.format_failure:
+    zh: "无法格式化参数"
+    en: "cannot format arguments"
+
+cli.parse.failure:
+    zh: "参数解析失败"
+    en: "argument parsing failed"

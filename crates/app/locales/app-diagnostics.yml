@@ -1,0 +1,202 @@
+# Client configuration, request, logging and SSH-config diagnostics.
+_version: 2
+
+app.diagnostic.request.relay_port:
+    zh: "请填写中继端口（1-65535）"
+    en: "Specify a relay port (1-65535)"
+
+app.diagnostic.request.target_port:
+    zh: "请填写目标服务端口（1-65535）"
+    en: "Specify a target port (1-65535)"
+
+app.diagnostic.request.local_port:
+    zh: "请填写本地监听端口（1-65535）"
+    en: "Specify a local port (1-65535)"
+
+app.diagnostic.request.kill_scope:
+    zh: "请选择停止范围：按端口、按会话或全部停止"
+    en: "Specify a stop scope: port, session or all"
+
+app.diagnostic.config.json_object:
+    zh: "配置必须是 JSON 对象"
+    en: "Configuration must be a JSON object"
+
+app.diagnostic.config.existing_too_large:
+    zh: "现有配置超过 1 MiB，未替换配置或备份文件"
+    en: "Existing configuration exceeds 1 MiB; configuration and backup were not replaced"
+
+app.diagnostic.config.regular_file:
+    zh: "配置文件必须是普通文件，不能是设备、目录或命名管道"
+    en: "Configuration must be a regular file, not a device, directory or named pipe"
+
+app.diagnostic.config.lock_timeout:
+    zh: "等待配置文件锁超时，请检查是否有其他进程正在保存配置"
+    en: "Timed out waiting for the configuration file lock; check whether another process is saving settings"
+
+app.diagnostic.web.unsafe_host:
+    zh: "自定义 Web 监听地址需要启用 --unsafe 或配置文件中的 unsafe"
+    en: "A custom Web listen address requires --unsafe or unsafe in the configuration"
+
+app.diagnostic.web.unsafe_auth:
+    zh: "关闭 Web token 认证需要启用 --unsafe 或配置文件中的 unsafe"
+    en: "Disabling Web token authentication requires --unsafe or unsafe in the configuration"
+
+app.diagnostic.web.invalid_host:
+    zh: "Web 监听地址应为 IP 地址或主机名，端口请单独指定"
+    en: "The Web listen address must be an IP address or host name; specify the port separately"
+
+app.diagnostic.config.too_large:
+    zh: "configuration exceeds 1 MiB"
+    en: "configuration exceeds 1 MiB"
+
+app.diagnostic.config_file.symlink:
+    zh: "配置文件不能是符号链接"
+    en: "The configuration file must not be a symbolic link"
+
+app.diagnostic.config_file.regular_destination:
+    zh: "配置文件必须是普通文件，不能是设备、目录或命名管道"
+    en: "The configuration file must be a regular file, not a device, directory or named pipe"
+
+app.diagnostic.config_backup.symlink:
+    zh: "配置备份文件不能是符号链接"
+    en: "The configuration backup file must not be a symbolic link"
+
+app.diagnostic.config_backup.regular_destination:
+    zh: "配置备份文件必须是普通文件，不能是设备、目录或命名管道"
+    en: "The configuration backup file must be a regular file, not a device, directory or named pipe"
+
+app.diagnostic.config_lock.regular:
+    zh: "配置锁文件必须是普通文件"
+    en: "The configuration lock file must be a regular file"
+
+app.diagnostic.config_lock.private:
+    zh: "配置锁文件必须属于当前用户、仅当前用户可读写且不能是硬链接"
+    en: "The configuration lock file must belong to the current user, be readable and writable only by that user, and not be a hard link"
+
+app.diagnostic.log_file.regular:
+    zh: "日志文件必须是普通文件"
+    en: "The log file must be a regular file"
+
+app.diagnostic.log_file.private:
+    zh: "日志文件必须属于当前用户、仅当前用户可读写且不能是硬链接"
+    en: "The log file must belong to the current user, be readable and writable only by that user, and not be a hard link"
+
+app.diagnostic.log_level:
+    zh: "日志等级必须为 info、debug、error、warn 或 off"
+    en: "Log level must be info, debug, error, warn or off"
+
+app.diagnostic.log.path_conflict:
+    zh: "配置文件和日志文件路径冲突"
+    en: "Configuration and log file paths conflict"
+
+app.log.auth_requested:
+    zh: "Authentication input requested"
+    en: "Authentication input requested"
+
+app.log.result_received:
+    zh: "Result received"
+    en: "Result received"
+
+app.log.retry:
+    zh: " (retry %{ms} ms)"
+    en: " (retry %{ms} ms)"
+
+app.diagnostic.ssh.alias_count:
+    zh: "SSH 主机别名数量超过 1024 条限制"
+    en: "SSH host alias count exceeds the limit of 1024"
+
+app.diagnostic.ssh.alias_output:
+    zh: "SSH 主机别名列表输出超过 1 MiB 限制"
+    en: "SSH host alias list exceeds the 1 MiB output limit"
+
+app.diagnostic.ssh.connect_timeout:
+    zh: "无效的 SSH ConnectTimeout"
+    en: "Invalid SSH ConnectTimeout"
+
+app.diagnostic.ssh.jump_count:
+    zh: "最多支持四台 ProxyJump 跳板机"
+    en: "At most four ProxyJump hosts are supported"
+
+app.diagnostic.ssh.user_length:
+    zh: "SSH 用户名长度必须在 1 到 256 字节之间"
+    en: "SSH user name must be between 1 and 256 bytes"
+
+app.diagnostic.ssh.known_hosts_none:
+    zh: "UserKnownHostsFile none 无法提供主机密钥校验，请指定 known_hosts 文件"
+    en: "UserKnownHostsFile none cannot verify host keys; specify a known_hosts file"
+
+app.diagnostic.ssh.jump_cycle:
+    zh: "ProxyJump 存在循环引用：%{host}"
+    en: "ProxyJump cycle: %{host}"
+
+app.diagnostic.ssh.ipv6_bracket:
+    zh: "IPv6 地址缺少 ]"
+    en: "IPv6 address is missing ]"
+
+app.diagnostic.ssh.destination_suffix:
+    zh: "无效的地址后缀"
+    en: "Invalid destination suffix"
+
+app.diagnostic.ssh.invalid_destination:
+    zh: "请填写有效的 SSH 主机或别名和用户名"
+    en: "Specify a valid SSH host or alias and user name"
+
+app.diagnostic.ssh.port:
+    zh: "SSH 端口必须在 1 到 65535 之间"
+    en: "SSH port must be between 1 and 65535"
+
+app.diagnostic.ssh.path_size:
+    zh: "SSH 路径展开后超过 1 MiB"
+    en: "Expanded SSH path exceeds 1 MiB"
+
+app.diagnostic.ssh.hostname_size:
+    zh: "expanded HostName exceeds 253 bytes"
+    en: "expanded HostName exceeds 253 bytes"
+
+app.diagnostic.ssh.path_token:
+    zh: "unsupported SSH path token"
+    en: "unsupported SSH path token"
+
+app.diagnostic.ssh.alias_work:
+    zh: "SSH 主机别名列表解析匹配工作量超过限制"
+    en: "SSH host alias resolution exceeds the matching work limit"
+
+app.diagnostic.ssh.include_count:
+    zh: "SSH Include 文件数超过限制"
+    en: "SSH Include file count exceeds the limit"
+
+app.diagnostic.ssh.config_size:
+    zh: "SSH 配置超过 1 MiB"
+    en: "SSH configuration exceeds 1 MiB"
+
+app.diagnostic.ssh.directive_count:
+    zh: "SSH 配置指令数超过限制"
+    en: "SSH configuration directive count exceeds the limit"
+
+app.diagnostic.ssh.include_cycle:
+    zh: "SSH Include 循环引用或层级过深：%{path}"
+    en: "SSH Include cycle or nesting limit exceeded: %{path}"
+
+app.diagnostic.ssh.regular_config:
+    zh: "SSH 配置必须是普通文件：%{path}"
+    en: "SSH configuration must be a regular file: %{path}"
+
+app.diagnostic.ssh.missing_value:
+    zh: "%{keyword} 缺少值"
+    en: "%{keyword} is missing a value"
+
+app.diagnostic.ssh.unclosed_value:
+    zh: "unclosed quoted or escaped value"
+    en: "unclosed quoted or escaped value"
+
+app.diagnostic.ssh.include_utf8:
+    zh: "SSH Include pattern must be UTF-8"
+    en: "SSH Include pattern must be UTF-8"
+
+app.diagnostic.ssh.include_file_limit:
+    zh: "SSH Include file limit exceeded"
+    en: "SSH Include file limit exceeded"
+
+app.diagnostic.ssh.include_expansion_limit:
+    zh: "SSH Include expansion limit exceeded"
+    en: "SSH Include expansion limit exceeded"

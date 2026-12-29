@@ -1,0 +1,270 @@
+name: CI
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+        branches: [master]
+    workflow_dispatch:
+    workflow_call:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+    CARGO_TERM_COLOR: always
+    SCCACHE_GHA_ENABLED: "true"
+    RUSTC_WRAPPER: sccache
+    CARGO_NDK_VERSION: 4.1.2
+    NDK_VERSION: 30.0.16248370
+    LINUX_TARGET: x86_64-unknown-linux-musl
+    WINDOWS_TARGET: x86_64-pc-windows-msvc
+
+jobs:
+    linux-check:
+        runs-on: ubuntu-26.04
+        steps:
+            - uses: actions/checkout@v7
+            - uses: mozilla-actions/sccache-action@v0.0.11
+            - &cargo-cache
+              uses: actions/cache@v5
+              with:
+                  path: |
+                      ~/.cargo/registry/index
+                      ~/.cargo/registry/cache
+                      ~/.cargo/git/db
+                  key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+                  restore-keys: ${{ runner.os }}-cargo-
+            - &setup-musl
+              name: Install Linux musl toolchain
+              run: &install-musl |
+                  rustup target add "$LINUX_TARGET"
+                  sudo apt update
+                  sudo apt install -y musl-tools
+            - name: Check formatting, clippy, unit tests and WebUI tests
+              run: |
+                  cargo fmt --all --check
+                  cargo clippy --locked --workspace --target "$LINUX_TARGET" --all-targets -- -D warnings
+                  cargo test --locked --workspace --target "$LINUX_TARGET"
+                  node --test crates/web/tests/*.test.cjs
+            - name: Install OpenSSH test prerequisites
+              if: github.event_name == 'pull_request'
+              run: &install-openssh |
+                  sudo apt install -y openssh-server
+                  sudo install -d -m 0755 /run/sshd
+            - name: Run lightweight debug smoke tests on PR
+              if: github.event_name == 'pull_request'
+              run: |
+                  cargo build --locked --target "$LINUX_TARGET" -p ssh-proxy-agent -p ssh-proxy-cli
+                  output="target/$LINUX_TARGET/debug"
+                  python3 tests/interactive-smoke.py "$output/ssh-proxy"
+                  "$output/ssh-proxy" web --help
+                  "$output/ssh-proxy-agent" --version
+                  python3 tests/openssh-smoke.py "$output/ssh-proxy" "$output/ssh-proxy-agent"
+
+    windows-test:
+        runs-on: windows-2025
+        steps:
+            - uses: actions/checkout@v7
+            - uses: mozilla-actions/sccache-action@v0.0.11
+            - *cargo-cache
+            - name: Run workspace unit tests on MSVC
+              shell: pwsh
+              run: |
+                  rustup target add $env:WINDOWS_TARGET
+                  cargo test --locked --workspace --target $env:WINDOWS_TARGET
+
+    linux-reliability:
+        if: github.event_name != 'pull_request'
+        runs-on: ubuntu-26.04
+        steps:
+            - uses: actions/checkout@v7
+            - uses: mozilla-actions/sccache-action@v0.0.11
+            - *cargo-cache
+            - *setup-musl
+            - name: Install OpenSSH test prerequisites
+              run: *install-openssh
+            - name: Verify shared-core lifecycle and four-hop SSH reliability
+              run: |
+                  export CARGO_BUILD_TARGET="$LINUX_TARGET"
+                  cargo build --locked -p ssh-proxy-agent
+                  python3 tests/openssh-reliability.py "target/$LINUX_TARGET/debug/ssh-proxy-agent" --cycles 1000 --evidence /tmp/spx-reliability
+            - uses: actions/upload-artifact@v7
+              if: always()
+              with:
+                  name: linux-x86_64-reliability
+                  path: /tmp/spx-reliability/reliability.log
+                  retention-days: 14
+                  if-no-files-found: ignore
+
+    relay-agents:
+        needs: [linux-check, windows-test, linux-reliability]
+        if: github.event_name != 'pull_request'
+        strategy:
+            matrix:
+                include:
+                    - platform: linux
+                      runner: ubuntu-26.04
+                      artifact: relay-agent-linux-x86_64
+                      executable: target/x86_64-unknown-linux-musl/release/ssh-proxy-agent
+                    - platform: windows
+                      runner: windows-2025
+                      artifact: relay-agent-windows-x86_64
+                      executable: target/x86_64-pc-windows-msvc/release/ssh-proxy-agent.exe
+                    - platform: android
+                      runner: ubuntu-26.04
+                      artifact: relay-agent-android-aarch64
+                      executable: target/aarch64-linux-android/android-cli/ssh-proxy-agent
+        runs-on: ${{ matrix.runner }}
+        steps:
+            - uses: actions/checkout@v7
+            - uses: mozilla-actions/sccache-action@v0.0.11
+            - *cargo-cache
+            - name: Install Linux musl toolchain
+              if: matrix.platform == 'linux'
+              run: *install-musl
+            - name: Build Linux relay agent
+              if: matrix.platform == 'linux'
+              run: cargo build --locked --release --target "$LINUX_TARGET" -p ssh-proxy-agent
+            - name: Build Windows relay agent
+              if: matrix.platform == 'windows'
+              shell: pwsh
+              run: |
+                  rustup target add $env:WINDOWS_TARGET
+                  cargo build --locked --release --target $env:WINDOWS_TARGET -p ssh-proxy-agent
+            - name: Install Android NDK
+              if: matrix.platform == 'android'
+              run: &install-ndk |
+                  yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+                  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
+                  echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+                  echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+            - name: Cache cargo-ndk
+              if: matrix.platform == 'android'
+              id: cargo-ndk-cache
+              uses: actions/cache@v5
+              with:
+                  path: ~/.cargo/bin/cargo-ndk
+                  key: ${{ runner.os }}-cargo-ndk-${{ env.CARGO_NDK_VERSION }}
+            - name: Install cargo-ndk
+              if: matrix.platform == 'android' && steps.cargo-ndk-cache.outputs.cache-hit != 'true'
+              run: cargo install cargo-ndk --version "$CARGO_NDK_VERSION" --locked
+            - name: Build Android ARM64 relay agent
+              if: matrix.platform == 'android'
+              run: |
+                  rustup target add aarch64-linux-android
+                  cargo ndk -t arm64-v8a --platform 29 -- build --locked --profile android-cli -p ssh-proxy-agent
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: ${{ matrix.artifact }}
+                  path: ${{ matrix.executable }}
+                  retention-days: 14
+                  if-no-files-found: error
+
+    linux:
+        needs: relay-agents
+        if: github.event_name != 'pull_request'
+        runs-on: ubuntu-26.04
+        steps:
+            - uses: actions/checkout@v7
+            - uses: mozilla-actions/sccache-action@v0.0.11
+            - *cargo-cache
+            - &download-linux-agent
+              uses: actions/download-artifact@v8
+              with:
+                  name: relay-agent-linux-x86_64
+                  path: target/${{ env.LINUX_TARGET }}/release
+            - &download-windows-agent
+              uses: actions/download-artifact@v8
+              with:
+                  name: relay-agent-windows-x86_64
+                  path: target/${{ env.WINDOWS_TARGET }}/release
+            - &download-android-agent
+              uses: actions/download-artifact@v8
+              with:
+                  name: relay-agent-android-aarch64
+                  path: target/aarch64-linux-android/android-cli
+            - *setup-musl
+            - name: Install OpenSSH test prerequisites
+              run: *install-openssh
+            - name: Build and verify Linux release client
+              run: |
+                  cargo build --locked --release --target "$LINUX_TARGET" -p ssh-proxy-cli
+                  output="target/$LINUX_TARGET/release"
+                  chmod +x "$output/ssh-proxy-agent"
+                  python3 tests/interactive-smoke.py "$output/ssh-proxy"
+                  "$output/ssh-proxy" web --help
+                  "$output/ssh-proxy-agent" --version
+                  python3 tests/openssh-smoke.py "$output/ssh-proxy" "$output/ssh-proxy-agent" --embedded
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: client-linux-x86_64
+                  path: target/${{ env.LINUX_TARGET }}/release/ssh-proxy
+                  retention-days: 14
+                  if-no-files-found: error
+
+    windows:
+        needs: relay-agents
+        if: github.event_name != 'pull_request'
+        runs-on: windows-2025
+        steps:
+            - uses: actions/checkout@v7
+            - uses: mozilla-actions/sccache-action@v0.0.11
+            - *cargo-cache
+            - *download-linux-agent
+            - *download-windows-agent
+            - *download-android-agent
+            - name: Build and verify MSVC release client
+              shell: pwsh
+              run: |
+                  rustup target add $env:WINDOWS_TARGET
+                  cargo build --locked --release --target $env:WINDOWS_TARGET -p ssh-proxy-cli
+                  & "target/$env:WINDOWS_TARGET/release/ssh-proxy.exe" --help
+                  & "target/$env:WINDOWS_TARGET/release/ssh-proxy.exe" web --help
+                  & "target/$env:WINDOWS_TARGET/release/ssh-proxy-agent.exe" --version
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: client-windows-x86_64
+                  path: target/${{ env.WINDOWS_TARGET }}/release/ssh-proxy.exe
+                  retention-days: 14
+                  if-no-files-found: error
+
+    android:
+        needs: relay-agents
+        if: github.event_name != 'pull_request'
+        runs-on: ubuntu-26.04
+        steps:
+            - uses: actions/checkout@v7
+            - uses: mozilla-actions/sccache-action@v0.0.11
+            - *cargo-cache
+            - *download-linux-agent
+            - *download-windows-agent
+            - *download-android-agent
+            - name: Install Android NDK
+              run: *install-ndk
+            - name: Cache cargo-ndk
+              id: cargo-ndk-cache
+              uses: actions/cache@v5
+              with:
+                  path: ~/.cargo/bin/cargo-ndk
+                  key: ${{ runner.os }}-cargo-ndk-${{ env.CARGO_NDK_VERSION }}
+            - name: Install cargo-ndk
+              if: steps.cargo-ndk-cache.outputs.cache-hit != 'true'
+              run: cargo install cargo-ndk --version "$CARGO_NDK_VERSION" --locked
+            - name: Build and verify the Android ARM64 client and relay agent
+              run: |
+                  rustup target add aarch64-linux-android
+                  cargo ndk -t arm64-v8a --platform 29 -- build --locked --profile android-cli -p ssh-proxy-cli
+                  output=target/aarch64-linux-android/android-cli
+                  chmod +x "$output/ssh-proxy-agent"
+                  python3 tests/android-elf-check.py "$output/ssh-proxy" "$output/ssh-proxy-agent"
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: client-android-aarch64
+                  path: target/aarch64-linux-android/android-cli/ssh-proxy
+                  retention-days: 14
+                  if-no-files-found: error

@@ -1,0 +1,122 @@
+name: Release
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: Release tag (leave empty to read from Cargo.toml)
+                required: false
+                type: string
+                default: ""
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release-${{ inputs.tag || github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    validate:
+        runs-on: ubuntu-26.04
+        outputs:
+            tag: ${{ steps.resolve.outputs.tag }}
+        steps:
+            - uses: actions/checkout@v7
+            - name: Resolve and validate release tag
+              id: resolve
+              env:
+                  INPUT_TAG: ${{ inputs.tag }}
+              run: |
+                  set -euo pipefail
+                  tag="$(printf '%s' "$INPUT_TAG" | xargs)"
+                  if [ -z "$tag" ]; then
+                      tag="$(python3 -c 'import tomllib; print("v" + tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')"
+                  fi
+                  if ! git check-ref-format "refs/tags/$tag"; then
+                      echo "::error::Invalid git tag name: '$tag'."
+                      exit 1
+                  fi
+                  if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+                      echo "::error::Tag '$tag' already exists."
+                      exit 1
+                  fi
+                  echo "tag=$tag" >> "$GITHUB_OUTPUT"
+                  echo "Resolved release tag: $tag"
+
+    ci:
+        needs: validate
+        uses: ./.github/workflows/ci.yml
+
+    publish:
+        needs: [validate, ci]
+        runs-on: ubuntu-26.04
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/download-artifact@v8
+              with:
+                  name: client-linux-x86_64
+                  path: dist/raw/client-linux
+            - uses: actions/download-artifact@v8
+              with:
+                  name: client-windows-x86_64
+                  path: dist/raw/client-windows
+            - uses: actions/download-artifact@v8
+              with:
+                  name: client-android-aarch64
+                  path: dist/raw/client-android
+            - uses: actions/download-artifact@v8
+              with:
+                  name: relay-agent-linux-x86_64
+                  path: dist/raw/agent-linux
+            - uses: actions/download-artifact@v8
+              with:
+                  name: relay-agent-windows-x86_64
+                  path: dist/raw/agent-windows
+            - uses: actions/download-artifact@v8
+              with:
+                  name: relay-agent-android-aarch64
+                  path: dist/raw/agent-android
+            - name: Stage release executables and checksums
+              run: |
+                  set -euo pipefail
+                  mkdir -p dist/release
+                  cp dist/raw/client-linux/ssh-proxy dist/release/ssh-proxy-linux-x86_64
+                  cp dist/raw/client-windows/ssh-proxy.exe dist/release/ssh-proxy-windows-x86_64.exe
+                  cp dist/raw/client-android/ssh-proxy dist/release/ssh-proxy-android-aarch64
+                  cp dist/raw/agent-linux/ssh-proxy-agent dist/release/ssh-proxy-agent-linux-x86_64
+                  cp dist/raw/agent-windows/ssh-proxy-agent.exe dist/release/ssh-proxy-agent-windows-x86_64.exe
+                  cp dist/raw/agent-android/ssh-proxy-agent dist/release/ssh-proxy-agent-android-aarch64
+                  chmod +x \
+                      dist/release/ssh-proxy-linux-x86_64 \
+                      dist/release/ssh-proxy-android-aarch64 \
+                      dist/release/ssh-proxy-agent-linux-x86_64 \
+                      dist/release/ssh-proxy-agent-android-aarch64
+                  for file in \
+                      dist/release/ssh-proxy-linux-x86_64 \
+                      dist/release/ssh-proxy-windows-x86_64.exe \
+                      dist/release/ssh-proxy-android-aarch64 \
+                      dist/release/ssh-proxy-agent-linux-x86_64 \
+                      dist/release/ssh-proxy-agent-windows-x86_64.exe \
+                      dist/release/ssh-proxy-agent-android-aarch64; do
+                      test -s "$file"
+                  done
+                  (
+                      cd dist/release
+                      LC_ALL=C sha256sum ssh-proxy-* | sort -k2 > SHA256SUMS.txt
+                      cat SHA256SUMS.txt
+                  )
+            - name: Create GitHub Release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ needs.validate.outputs.tag }}
+              run: |
+                  set -euo pipefail
+                  gh release create \
+                      "$TAG" \
+                      --repo "$GITHUB_REPOSITORY" \
+                      --target "$GITHUB_SHA" \
+                      --title "$TAG" \
+                      --generate-notes \
+                      dist/release/*

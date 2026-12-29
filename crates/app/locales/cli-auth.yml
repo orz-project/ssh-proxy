@@ -1,0 +1,96 @@
+_version: 2
+
+cli.auth.trust_host_key:
+    zh: "是否信任并保存该主机密钥？输入 yes 确认："
+    en: "Trust and save this host key? Type yes to confirm: "
+cli.auth.install_agent_prompt:
+    zh: "安装内置代理并继续发布？[y/N] "
+    en: "Install the embedded agent and continue publishing? [y/N] "
+cli.auth.secret_prompt:
+    zh: "%{label}: "
+    en: "%{label}: "
+cli.auth.host_key_title:
+    zh: "未知 SSH 主机"
+    en: "Unknown SSH host"
+cli.auth.noninteractive_host_key_title:
+    zh: "尚未信任 SSH 主机"
+    en: "SSH host is not yet trusted"
+cli.auth.agent_install_title:
+    zh: "中继未安装代理"
+    en: "Relay has no agent"
+cli.auth.noninteractive_secret_title:
+    zh: "需要认证输入"
+    en: "Authentication input required"
+cli.auth.noninteractive_keyboard_title:
+    zh: "需要交互认证"
+    en: "Interactive authentication required"
+cli.auth.label_address:
+    zh: "地址"
+    en: "Address"
+cli.auth.label_algorithm:
+    zh: "算法"
+    en: "Algorithm"
+cli.auth.label_fingerprint:
+    zh: "指纹"
+    en: "Fingerprint"
+cli.auth.label_verify:
+    zh: "核对"
+    en: "Verify"
+cli.auth.label_relay:
+    zh: "中继"
+    en: "Relay"
+cli.auth.label_install_path:
+    zh: "安装路径"
+    en: "Install path"
+cli.auth.label_note:
+    zh: "说明"
+    en: "Note"
+cli.auth.label_prompt:
+    zh: "提示"
+    en: "Prompt"
+cli.auth.verify_advice:
+    zh: "确认前请通过可信渠道核对指纹。"
+    en: "Verify this fingerprint through a trusted channel before accepting."
+cli.auth.noninteractive_host_key_note:
+    zh: "请在交互终端核对指纹，或预先配置 known_hosts。"
+    en: "Verify the fingerprint in an interactive terminal, or configure known_hosts in advance."
+cli.auth.noninteractive_agent_install_note:
+    zh: "用 publish --install-agent 预先授权安装。"
+    en: "Use publish --install-agent to approve installation in advance."
+cli.auth.noninteractive_secret_note:
+    zh: "请在交互终端运行，或配置无需交互的私钥认证。"
+    en: "Run in an interactive terminal or configure non-interactive private-key authentication."
+cli.auth.noninteractive_keyboard_note:
+    zh: "请在交互终端运行或配置私钥认证。"
+    en: "Run in an interactive terminal or configure private-key authentication."
+cli.auth.private_key_passphrase:
+    zh: "私钥口令"
+    en: "Private-key passphrase"
+cli.auth.password_for:
+    zh: "%{user} 的密码"
+    en: "Password for %{user}"
+cli.auth.input_prompt:
+    zh: "认证输入："
+    en: "Authentication input: "
+
+cli.console.require_terminal:
+    zh: "交互模式需要标准输入和标准输出均连接到终端"
+    en: "Interactive mode requires both stdin and stdout to be connected to a terminal"
+cli.console.editor_unavailable:
+    zh: "命令编辑器状态不可用"
+    en: "Command editor state is unavailable"
+cli.console.heading:
+    zh: "SSH Proxy %{version}"
+    en: "SSH Proxy %{version}"
+cli.console.introduction:
+    zh: "输入 help 查看帮助，输入 exit / quit 退出。\n按 Tab 补全，按 ↑/↓ 浏览本次会话历史。"
+    en: "Type help for usage, or exit / quit to close.\nPress Tab to complete, or Up/Down to browse session history."
+cli.console.unclosed_quote:
+    zh: "输入错误：引号未闭合，请重新输入。"
+    en: "Input error: unclosed quote; please try again."
+cli.console.already_interactive:
+    zh: "已处于交互模式。"
+    en: "Already in interactive mode."
+cli.console.pending_authentication:
+    zh: "当前认证输入尚未结束；请完成或结束输入以返回命令提示符。"
+    en: "Authentication input is still pending; finish or end the input to return to the prompt."

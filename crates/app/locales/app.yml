@@ -1,0 +1,414 @@
+# Shared presentation and error summaries. Serialized Chinese defaults are unchanged.
+_version: 2
+
+app.operation.publish:
+    zh: "发布服务"
+    en: "Publish service"
+
+app.operation.connect:
+    zh: "访问服务"
+    en: "Access service"
+
+app.operation.list:
+    zh: "查询会话列表"
+    en: "List sessions"
+
+app.operation.kill:
+    zh: "停止会话"
+    en: "Stop sessions"
+
+app.operation.speed:
+    zh: "测速"
+    en: "Speed test"
+
+app.operation.check:
+    zh: "检查中继代理"
+    en: "Check relay agent"
+
+app.operation.install:
+    zh: "安装/更新中继代理"
+    en: "Install/update relay agent"
+
+app.state.idle:
+    zh: "待启动"
+    en: "Idle"
+
+app.state.resolving:
+    zh: "解析地址"
+    en: "Resolving address"
+
+app.state.connecting:
+    zh: "连接中"
+    en: "Connecting"
+
+app.state.verifying_host:
+    zh: "验证主机"
+    en: "Verifying host"
+
+app.state.authenticating:
+    zh: "身份认证"
+    en: "Authenticating"
+
+app.state.agent_negotiating:
+    zh: "协商中继代理"
+    en: "Negotiating relay agent"
+
+app.state.registering:
+    zh: "注册服务"
+    en: "Registering service"
+
+app.state.ready:
+    zh: "运行中"
+    en: "Running"
+
+app.state.backoff:
+    zh: "等待重连"
+    en: "Waiting to reconnect"
+
+app.state.reclaiming:
+    zh: "恢复会话"
+    en: "Recovering session"
+
+app.state.stopping:
+    zh: "停止中"
+    en: "Stopping"
+
+app.state.stopped:
+    zh: "已结束"
+    en: "Stopped"
+
+app.state.cancelled:
+    zh: "已取消"
+    en: "Cancelled"
+
+app.state.failed:
+    zh: "失败"
+    en: "Failed"
+
+app.message.resolving_host:
+    zh: "正在解析主机 %{host}"
+    en: "Resolving %{host}"
+
+app.message.resolving:
+    zh: "正在解析主机地址"
+    en: "Resolving address"
+
+app.message.connecting_jump:
+    zh: "正在连接跳板机 %{host}"
+    en: "Opening SSH jump to %{host}"
+
+app.message.connecting_host:
+    zh: "正在连接 %{host}"
+    en: "Connecting to %{host}"
+
+app.message.connecting:
+    zh: "正在建立连接"
+    en: "Establishing connection"
+
+app.message.verifying_host:
+    zh: "正在校验主机密钥 %{host}"
+    en: "Verifying %{host}"
+
+app.message.verifying:
+    zh: "正在校验主机密钥"
+    en: "Verifying host key"
+
+app.message.authenticating_user:
+    zh: "正在以 %{user} 进行身份认证"
+    en: "Authenticating as %{user}"
+
+app.message.authenticating:
+    zh: "正在进行身份认证"
+    en: "Authenticating"
+
+app.message.checking_agent:
+    zh: "正在检查远端中继代理状态"
+    en: "Checking relay agent status"
+
+app.message.updating_agent:
+    zh: "正在更新远端中继代理"
+    en: "Updating relay agent"
+
+app.message.installing_agent:
+    zh: "正在安装远端中继代理"
+    en: "Installing relay agent"
+
+app.message.agent_negotiating:
+    zh: "正在协商中继代理"
+    en: "Negotiating relay agent"
+
+app.message.registering_publication:
+    zh: "正在向中继代理注册发布服务"
+    en: "Registering the publication"
+
+app.message.registering_connection:
+    zh: "正在向中继代理注册访问会话"
+    en: "Registering the connection"
+
+app.message.registering:
+    zh: "正在注册转发服务"
+    en: "Registering forwarding service"
+
+app.message.publication_ready:
+    zh: "发布已就绪"
+    en: "Publication ready"
+
+app.message.connection_ready:
+    zh: "访问已就绪"
+    en: "Connection ready"
+
+app.message.ready:
+    zh: "服务已就绪"
+    en: "Service ready"
+
+app.message.reclaiming:
+    zh: "正在等待旧会话释放端口并恢复"
+    en: "Waiting for the old session to release the port"
+
+app.message.stopped_by_relay:
+    zh: "任务已由中继控制端停止"
+    en: "Stopped by relay account"
+
+app.message.reclaimed:
+    zh: "会话已被新连接接管"
+    en: "Session reclaimed by newer connection"
+
+app.message.stopped:
+    zh: "任务已停止"
+    en: "Task stopped"
+
+app.message.ended:
+    zh: "任务已结束"
+    en: "Task stopped"
+
+app.message.cancelled:
+    zh: "任务已取消"
+    en: "Task cancelled"
+
+app.error.summary.cancelled:
+    zh: "操作已取消"
+    en: "Operation cancelled"
+
+app.error.summary.missing_relay:
+    zh: "请用 --relay 指定 SSH 主机别名或地址"
+    en: "Specify an SSH host or alias with --relay"
+
+app.error.summary.invalid_config:
+    zh: "请检查连接参数配置"
+    en: "Check the connection settings"
+
+app.error.summary.local_bind:
+    zh: "无法监听指定地址或端口"
+    en: "Cannot listen on the specified address or port"
+
+app.error.summary.port_conflict:
+    zh: "中继端口已被占用"
+    en: "Relay port is already in use"
+
+app.error.summary.not_found:
+    zh: "未找到发布的服务"
+    en: "Published service not found"
+
+app.error.summary.host_key_changed:
+    zh: "服务器主机密钥校验失败"
+    en: "Server host key verification failed"
+
+app.error.summary.host_key_untrusted:
+    zh: "尚未信任服务器主机密钥"
+    en: "Server host key is not yet trusted"
+
+app.error.summary.host_key_file:
+    zh: "无法读取或更新主机密钥记录"
+    en: "Cannot read or update known host keys"
+
+app.error.summary.auth_failed:
+    zh: "身份认证失败"
+    en: "Authentication failed"
+
+app.error.summary.key_load:
+    zh: "无法使用所选私钥"
+    en: "Cannot use the selected private key"
+
+app.error.summary.auth_timeout:
+    zh: "等待身份认证超时"
+    en: "Authentication timed out"
+
+app.error.summary.connect_timeout:
+    zh: "连接或中继响应超时"
+    en: "Connection or relay response timed out"
+
+app.error.summary.agent_unavailable:
+    zh: "SSH 认证代理不可用"
+    en: "SSH authentication agent is unavailable"
+
+app.error.summary.agent_exec:
+    zh: "无法启动中继代理"
+    en: "Cannot start the relay agent"
+
+app.error.summary.agent_missing:
+    zh: "中继代理尚未安装，请先发布服务或运行 ssh-proxy agent install"
+    en: "Relay agent is not installed; publish a service or run ssh-proxy agent install first"
+
+app.error.summary.agent_install_declined:
+    zh: "已取消安装中继代理"
+    en: "Relay agent installation cancelled"
+
+app.error.summary.agent_target_unsupported:
+    zh: "客户端没有适用于此中继的内置代理，请手动安装"
+    en: "No embedded agent matches this relay; install an agent manually"
+
+app.error.summary.agent_relay_probe:
+    zh: "无法识别中继平台，请填写已安装的远端代理路径"
+    en: "Cannot detect the relay platform; specify the installed remote agent path"
+
+app.error.summary.agent_path_type:
+    zh: "中继代理路径不是可管理的普通文件或目录"
+    en: "Relay agent path is not a manageable regular file or directory"
+
+app.error.summary.agent_protocol:
+    zh: "中继协议校验失败"
+    en: "Relay protocol validation failed"
+
+app.error.summary.agent_hash:
+    zh: "中继代理文件校验失败"
+    en: "Relay agent file verification failed"
+
+app.error.summary.sftp_open:
+    zh: "无法打开中继 SFTP 通道"
+    en: "Cannot open an SFTP channel to the relay"
+
+app.error.summary.sftp_error:
+    zh: "中继 SFTP 操作失败"
+    en: "Relay SFTP operation failed"
+
+app.error.summary.sftp_atomic_rename:
+    zh: "中继 SFTP 不支持原子替换代理文件"
+    en: "Relay SFTP does not support atomic agent replacement"
+
+app.error.summary.remote_stopped:
+    zh: "任务已由中继账户停止"
+    en: "Task stopped by the relay account"
+
+app.error.summary.stop_timeout:
+    zh: "等待账户任务停止超时，请重试"
+    en: "Timed out waiting for account tasks to stop; try again"
+
+app.error.summary.reclaimed:
+    zh: "会话已被新连接接管"
+    en: "Session reclaimed by a newer connection"
+
+app.error.summary.reclaim_denied:
+    zh: "正在等待旧会话释放中继端口"
+    en: "Waiting for the old session to release the relay port"
+
+app.error.summary.list_limit:
+    zh: "中继会话列表超出单次响应大小限制"
+    en: "Relay session list exceeds the response size limit"
+
+app.error.summary.ssh_algorithms:
+    zh: "没有可用的 SSH 协商算法"
+    en: "No usable SSH negotiation algorithms"
+
+app.error.summary.ssh_disconnected:
+    zh: "中继 SSH 连接已断开"
+    en: "Relay SSH connection closed"
+
+app.error.summary.forward_denied:
+    zh: "中继服务器拒绝 SSH 端口转发"
+    en: "Relay server rejected SSH port forwarding"
+
+app.error.summary.forward_timeout:
+    zh: "等待中继服务器确认 SSH 端口转发超时"
+    en: "Timed out waiting for the relay to confirm SSH port forwarding"
+
+app.error.summary.ssh_error:
+    zh: "网络连接失败"
+    en: "Network or I/O operation failed"
+
+app.error.summary.agent_error:
+    zh: "中继代理返回异常错误"
+    en: "Relay agent returned an unexpected error"
+
+app.error.summary.invalid_transition:
+    zh: "内部状态机错误"
+    en: "Internal state machine error"
+
+app.error.summary.config_error:
+    zh: "操作失败"
+    en: "Cannot load the configuration file"
+
+app.error.summary.log_error:
+    zh: "操作失败"
+    en: "Cannot open or write the log file"
+
+app.error.summary.web_error:
+    zh: "操作失败"
+    en: "Web console failed"
+
+app.error.summary.serialize_error:
+    zh: "操作失败"
+    en: "Cannot serialize the result"
+
+app.error.summary.output_error:
+    zh: "操作失败"
+    en: "Command output failed"
+
+app.error.summary.shutting_down:
+    zh: "操作失败"
+    en: "Service is shutting down"
+
+app.error.summary.task_limit:
+    zh: "操作失败"
+    en: "Active task limit reached"
+
+app.error.summary.task_panic:
+    zh: "操作失败"
+    en: "Task terminated unexpectedly"
+
+app.error.summary.task_not_found:
+    zh: "操作失败"
+    en: "Active task not found"
+
+app.error.summary.auth_expired:
+    zh: "操作失败"
+    en: "Authentication request has expired"
+
+app.error.summary.operation_failed:
+    zh: "操作失败"
+    en: "Operation failed"
+
+app.error.hint.invalid_identity:
+    zh: "显式私钥路径不能为空，也不能同时选择密码认证。"
+    en: "An explicit private key path cannot be empty or combined with password authentication."
+
+app.error.hint.local_bind:
+    zh: "检查端口是否被其他进程或会话占用，或换一个端口后重试。"
+    en: "Check whether another process or session uses the port, or try a different port."
+
+app.error.hint.key_load:
+    zh: "检查私钥路径、文件内容和口令；显式 --identity 不会回退到其他认证方式。"
+    en: "Check the private key path, contents and passphrase; explicit --identity does not fall back to other authentication methods."
+
+app.error.hint.key_permissions:
+    zh: "将私钥限制为仅当前用户可读；在 Unix 上可运行 chmod 600。"
+    en: "Restrict the private key to the current user; on Unix, run chmod 600."
+
+app.error.hint.host_key_changed:
+    zh: "先通过可信渠道核对服务器主机密钥，不要直接删除 known_hosts 记录后重试。"
+    en: "Verify the server host key through a trusted channel first. Do not simply delete the known_hosts entry and retry."
+
+app.error.hint.agent_missing:
+    zh: "先运行 ssh-proxy agent install --relay <主机>，或使用 publish --install-agent。"
+    en: "Run ssh-proxy agent install --relay <HOST>, or use publish --install-agent."
+
+app.error.hint.agent_asset_missing:
+    zh: "使用包含内置代理的发行版，或用 agent install <文件> 安装匹配平台的代理。"
+    en: "Use a release with embedded agents, or run agent install <FILE> with an agent matching the relay platform."
+
+app.error.hint.forward_denied:
+    zh: "检查中继 SSH 服务器的 AllowTcpForwarding、PermitOpen 和 PermitListen 配置。"
+    en: "Check AllowTcpForwarding, PermitOpen and PermitListen on the relay SSH server."
+
+app.error.hint.not_found:
+    zh: "先运行 list 查询中继端口，并确认发布端任务仍在运行。"
+    en: "Run list to check the relay port and confirm that the publication task is still running."
