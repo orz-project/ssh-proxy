@@ -1,4 +1,4 @@
-//! Resolve one SSH destination and its jump hosts from the user's OpenSSH configuration.
+//! Resolve SSH destinations and jump hosts from user and system OpenSSH configuration.
 
 pub(crate) mod expand;
 pub(crate) mod include_glob;
@@ -11,14 +11,14 @@ use crate::{
     diagnostic::LocalizedText,
 };
 pub(crate) use expand::{Destination, expand_hostname};
-use expand::{invalid, invalid_text, parse_port};
+use expand::{invalid, invalid_text, parse_connect_timeout, parse_port};
 use parser::{HostOptions, collect_options};
-pub(crate) use parser::{Rule, collect_options_with_budget, load};
+pub(crate) use parser::{Rule, collect_options_with_budget, load_configs};
 use serde::Serialize;
 use ssh_proxy_core::{AuthMode, Config, Endpoint, home_dir};
 use std::{collections::HashSet, io, path::Path};
 
-/// Summary of one concrete `Host` alias from `~/.ssh/config`.
+/// Summary of one concrete `Host` alias from the SSH configuration.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct SshHostEntry {
     pub alias: String,
@@ -28,13 +28,15 @@ pub struct SshHostEntry {
     pub proxy_jump: Option<String>,
 }
 
-/// Lists concrete SSH host aliases declared in `~/.ssh/config` and included files.
+fn load_defaults() -> io::Result<Vec<Rule>> {
+    let user = home_dir().map(|home| home.join(".ssh/config"));
+    let system_dir = cfg!(target_os = "linux").then(|| Path::new("/etc/ssh"));
+    load_configs(user.as_deref(), system_dir)
+}
+
+/// Lists concrete SSH host aliases using the same configuration as connection resolution.
 pub fn list_hosts() -> io::Result<Vec<SshHostEntry>> {
-    let rules = match home_dir() {
-        Some(home) => load(&home.join(".ssh/config"))?,
-        None => Vec::new(),
-    };
-    list_hosts_from_rules(&rules)
+    list_hosts_from_rules(&load_defaults()?)
 }
 
 pub(crate) fn list_hosts_from_rules(rules: &[Rule]) -> io::Result<Vec<SshHostEntry>> {
@@ -126,14 +128,38 @@ pub fn resolve(
     identity: Option<&Path>,
     known_hosts: Option<&Path>,
 ) -> io::Result<Config> {
-    let rules = match home_dir() {
-        Some(home) => load(&home.join(".ssh/config"))?,
-        None => Vec::new(),
-    };
+    resolve_with_timeout(
+        destination,
+        relay_user,
+        relay_port,
+        defaults,
+        identity,
+        known_hosts,
+        None,
+    )
+}
+
+pub(crate) fn resolve_with_timeout(
+    destination: &str,
+    relay_user: Option<&str>,
+    relay_port: Option<u16>,
+    defaults: &AppConfig,
+    identity: Option<&Path>,
+    known_hosts: Option<&Path>,
+    connect_timeout_secs: Option<u64>,
+) -> io::Result<Config> {
+    let rules = load_defaults()?;
     let mut target = Destination::parse(destination)?;
     target.user = relay_user.or(target.user);
     target.port = relay_port.or(target.port);
-    connection(&rules, target, defaults, identity, known_hosts)
+    connection(
+        &rules,
+        target,
+        defaults,
+        identity,
+        known_hosts,
+        connect_timeout_secs,
+    )
 }
 
 pub(crate) fn connection(
@@ -142,6 +168,7 @@ pub(crate) fn connection(
     defaults: &AppConfig,
     identity: Option<&Path>,
     known_hosts: Option<&Path>,
+    connect_timeout_secs: Option<u64>,
 ) -> io::Result<Config> {
     let options = collect_options(rules, target.host);
     let target_host = target.host.to_ascii_lowercase();
@@ -151,10 +178,10 @@ pub(crate) fn connection(
         retry_delay: defaults.retry_delay,
         ..Config::default()
     };
-    if let Some(timeout) = options.first("connecttimeout") {
-        config.connect_timeout_secs = timeout
-            .parse()
-            .map_err(|_| invalid("app.diagnostic.ssh.connect_timeout"))?;
+    if let Some(timeout) = connect_timeout_secs {
+        config.connect_timeout_secs = timeout;
+    } else if let Some(timeout) = options.first("connecttimeout") {
+        config.connect_timeout_secs = parse_connect_timeout(timeout)?;
     }
     if let Some(jumps) = options
         .first("proxyjump")

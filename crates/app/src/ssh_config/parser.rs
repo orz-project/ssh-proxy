@@ -105,12 +105,34 @@ pub(crate) fn collect_options_with_budget<'a>(
     Ok(out)
 }
 
-pub(crate) fn load(path: &Path) -> io::Result<Vec<Rule>> {
-    if !path.try_exists()? {
-        return Ok(Vec::new());
+pub(crate) fn load_configs(
+    user: Option<&Path>,
+    system_dir: Option<&Path>,
+) -> io::Result<Vec<Rule>> {
+    let mut reader = Reader::default();
+    let mut rules = Vec::new();
+    // Each root starts outside any previous Host/Match block, but shares the
+    // read limits and contributes to the same first-value-wins option set.
+    if let Some(path) = user
+        && path.try_exists()?
+    {
+        let dir = path.parent().unwrap_or(Path::new("."));
+        rules.push(Rule::Include(reader.read(path, dir)?));
     }
-    Reader::default().read(path, path.parent().unwrap_or(Path::new(".")))
+    if let Some(dir) = system_dir {
+        let path = dir.join("ssh_config");
+        if path.try_exists()? {
+            rules.push(Rule::Include(reader.read(&path, dir)?));
+        } else {
+            // A present ssh_config controls the order and scope of its Includes.
+            // Only use the default drop-ins directly on systems without one.
+            reader.include(dir, "ssh_config.d/*.conf", &mut rules)?;
+        }
+    }
+    Ok(rules)
 }
+
+const MAX_FILES: usize = 1024;
 
 #[derive(Default)]
 struct Reader {
@@ -122,9 +144,30 @@ struct Reader {
 }
 
 impl Reader {
+    fn include(
+        &mut self,
+        ssh_directory: &Path,
+        pattern: &str,
+        rules: &mut Vec<Rule>,
+    ) -> io::Result<()> {
+        // Even nested relative Includes start at ~/.ssh or /etc/ssh.
+        let pattern = ssh_directory.join(expand_home(Path::new(pattern)));
+        for child in include_glob::expand(&pattern, &mut self.includes, MAX_FILES - self.files)? {
+            rules.push(Rule::Include(self.read(&child, ssh_directory)?));
+        }
+        Ok(())
+    }
+
     fn read(&mut self, path: &Path, ssh_directory: &Path) -> io::Result<Vec<Rule>> {
-        const MAX_FILES: usize = 1024;
-        let path = fs::canonicalize(path)?;
+        // Configuration roots and Includes are optional. A stale symlink or a
+        // file removed during expansion must not hide the remaining config.
+        // Only ignore absence while resolving/opening this file: errors from
+        // nested Includes or subsequent security/parser checks still propagate.
+        let path = match fs::canonicalize(path) {
+            Ok(path) => path,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(error) => return Err(error),
+        };
         if self.stack.len() >= 16 || self.stack.contains(&path) {
             return Err(invalid_text(LocalizedText::message(
                 "app.diagnostic.ssh.include_cycle",
@@ -145,7 +188,11 @@ impl Reader {
             use std::os::unix::fs::OpenOptionsExt;
             options.custom_flags(libc::O_NONBLOCK);
         }
-        let file = options.open(&path)?;
+        let file = match options.open(&path) {
+            Ok(file) => file,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(error) => return Err(error),
+        };
         if !file.metadata()?.is_file() {
             return Err(invalid_text(LocalizedText::message(
                 "app.diagnostic.ssh.regular_config",
@@ -180,15 +227,7 @@ impl Reader {
                 "match" => rules.push(Rule::SkipMatch),
                 "include" => {
                     for pattern in words {
-                        // Relative paths in user configuration start at ~/.ssh, even in nested files.
-                        let pattern = ssh_directory.join(expand_home(Path::new(&pattern)));
-                        for child in include_glob::expand(
-                            &pattern,
-                            &mut self.includes,
-                            MAX_FILES - self.files,
-                        )? {
-                            rules.push(Rule::Include(self.read(&child, ssh_directory)?));
-                        }
+                        self.include(ssh_directory, &pattern, &mut rules)?;
                     }
                 }
                 "hostname" | "user" | "port" | "identityfile" | "identitiesonly"

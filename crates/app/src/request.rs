@@ -67,13 +67,14 @@ impl TaskOptions {
         agent_assets: &'static [AgentAsset],
         agent_install_approved: bool,
     ) -> Result<Config, LocalizedText> {
-        let mut connection = ssh_config::resolve(
+        let mut connection = ssh_config::resolve_with_timeout(
             &self.relay,
             self.ssh_user.as_deref(),
             self.ssh_port,
             settings,
             self.identity.as_deref(),
             self.known_hosts.as_deref(),
+            self.connect_timeout_secs,
         )
         .map_err(|error| crate::diagnostic::extract_localized_io(&error))?;
         if self.auth != AuthMode::Auto {
@@ -90,9 +91,6 @@ impl TaskOptions {
         connection.agent_path_explicit = self.agent_path_explicit;
         connection.agent_assets = agent_assets;
         connection.agent_install_approved = agent_install_approved;
-        if let Some(timeout) = self.connect_timeout_secs {
-            connection.connect_timeout_secs = timeout;
-        }
         Ok(connection)
     }
 }

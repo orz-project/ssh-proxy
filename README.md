@@ -66,8 +66,10 @@ ssh-proxy connect --relay alice@relay.example --local 18080 --proxy-port 9000
 
 两端显示「已就绪」或 `ready` 后，保持命令运行，在访问端打开 `http://127.0.0.1:18080/`。首次就绪前按 Ctrl+C 会取消任务（退出码 130）；首次就绪后按 Ctrl+C 会正常结束任务（退出码 0），即使任务正在重连。SIGTERM 的退出码仍为 143。Web 界面和日志也区分「已取消」与「已结束」。
 
-- `--relay` 指定中继 SSH 连接，格式为 `[用户@]主机[:端口]`，例如 `alice@relay.example:2222`。也可直接使用 `~/.ssh/config` 中的主机别名。SSH 端口默认为 22。
+- `--relay` 指定中继 SSH 连接，格式为 `[用户@]主机[:端口]`，例如 `alice@relay.example:2222`，也可直接使用 SSH 主机别名。SSH 端口默认为 22。
 - `--local` 在 `publish` 中指定目标服务地址，在 `connect` 中指定本地监听地址。只写端口时，主机默认为 `127.0.0.1`；也可写成 `主机:端口`，例如 `localhost:8080` 或 `[::1]:8080`。
+
+命令行和 Web 界面都从 `~/.ssh/config` 读取主机别名和连接选项。Linux 上还会读取 `/etc/ssh/ssh_config`，并按其中的 `Include` 指令加载配置片段（通常为 `/etc/ssh/ssh_config.d/*.conf`）。如果系统主文件不存在，则直接按文件名顺序加载该目录下的 `*.conf`。用户名、端口等选项以显式指定的值为准，其次是用户配置，最后是系统配置。
 
 ### 其他常用命令
 

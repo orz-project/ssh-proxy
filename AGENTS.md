@@ -39,7 +39,7 @@ Use `--relay [USER@]HOST[:PORT]` or `--relay ALIAS` for the SSH destination (def
 
 `ssh-proxy web` defaults to `127.0.0.1:8787` and prints a browser URL with `#token=<capability>`. Use `web --port 0` to pick a free port. The `--host` and `--disable-auth` options require `--unsafe` or `"unsafe": true` in `config.json`. Multi-tab session token authentication (up to 16 LRU sessions verified in constant time) is enabled by default. Use `--disable-auth` or `"disable_auth": true` to disable it.
 
-The CLI and WebUI resolve each destination from `~/.ssh/config`. The `config.json` fields are `log_level`, `known_hosts`, `identity`, `retry`, `retry_delay`, `web_port`, `host`, `unsafe` and `disable_auth`. Explicit command-line values take precedence. File logs are appended to `ssh-proxy.log` next to the configuration file.
+The CLI and WebUI resolve destinations and list aliases from `~/.ssh/config` first, then on Linux from `/etc/ssh/ssh_config` and its includes. If the system file is absent, Linux loads `/etc/ssh/ssh_config.d/*.conf` directly. The `config.json` fields are `log_level`, `known_hosts`, `identity`, `retry`, `retry_delay`, `web_port`, `host`, `unsafe` and `disable_auth`. Explicit command-line values take precedence. File logs are appended to `ssh-proxy.log` next to the configuration file.
 
 The WebUI:
 

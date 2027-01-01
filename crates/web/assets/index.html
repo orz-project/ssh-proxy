@@ -832,8 +832,7 @@
                                             class="form-footnote"
                                             id="relay-help"
                                         >
-                                            支持从 ~/.ssh/config
-                                            自动联想主机别名；留空端口和用户时将自动解析。
+                                            根据 SSH 配置自动联想主机别名。端口和用户留空时自动解析，用户配置优先于系统配置。
                                         </p>
                                     </div>
 
@@ -1578,8 +1577,7 @@
                                         </label>
                                     </div>
                                     <p class="form-footnote">
-                                        ~/.ssh/config
-                                        中的主机专用路径优先于这里的全局默认路径。
+                                        SSH 配置中为主机指定的路径优先于这里的全局默认路径。
                                     </p>
                                 </div>
                             </section>

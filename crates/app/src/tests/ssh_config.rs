@@ -10,6 +10,10 @@ use std::{
     path::{Path, PathBuf},
 };
 
+fn load(path: &Path) -> io::Result<Vec<Rule>> {
+    load_configs(Some(path), None)
+}
+
 fn resolve_text(source: &str, destination: &str) -> io::Result<Config> {
     let directory = tempfile::tempdir()?;
     let path = directory.path().join("config");
@@ -20,7 +24,157 @@ fn resolve_text(source: &str, destination: &str) -> io::Result<Config> {
         &AppConfig::default(),
         None,
         None,
+        None,
     )
+}
+
+#[test]
+fn system_includes_supply_aliases_and_jump_hosts_after_user_options() -> io::Result<()> {
+    let temp = tempfile::tempdir()?;
+    let user = temp.path().join("config");
+    let system = temp.path().join("etc/ssh");
+    let snippets = system.join("ssh_config.d");
+    fs::create_dir_all(&snippets)?;
+    fs::write(
+        &user,
+        "Host Office\n User alice\n IdentityFile user-key\nMatch host other\n",
+    )?;
+    fs::write(
+        system.join("ssh_config"),
+        "Include ssh_config.d/*.conf\nHost *\n User fallback\n Port 22\n",
+    )?;
+    fs::write(
+        snippets.join("20-gateway.conf"),
+        "Host office\n Port 2200\nHost gateway\n HostName jump.example\n",
+    )?;
+    fs::write(
+        snippets.join("10-office.conf"),
+        "Host office\n HostName relay.example\n User bob\n Port 2222\n ProxyJump gateway\n Include keys\n",
+    )?;
+    fs::write(system.join("keys"), "IdentityFile system-key\n")?;
+
+    let rules = load_configs(Some(&user), Some(&system))?;
+    let hosts = list_hosts_from_rules(&rules)?;
+    assert_eq!(hosts.len(), 2);
+    assert_eq!(hosts[0].alias, "Office");
+    assert_eq!(hosts[0].user.as_deref(), Some("alice"));
+    assert_eq!(hosts[0].port, Some(2222));
+    assert_eq!(hosts[0].proxy_jump.as_deref(), Some("gateway"));
+    assert_eq!(hosts[1].alias, "gateway");
+
+    let config = connection(
+        &rules,
+        Destination::parse("office")?,
+        &AppConfig::default(),
+        None,
+        None,
+        None,
+    )?;
+    assert_eq!(config.relay.host, "relay.example");
+    assert_eq!(config.relay.user, "alice");
+    assert_eq!(config.relay.port, 2222);
+    assert_eq!(
+        config.relay.identities,
+        [PathBuf::from("user-key"), PathBuf::from("system-key")]
+    );
+    assert_eq!(config.jumps.len(), 1);
+    assert_eq!(config.jumps[0].host, "jump.example");
+    assert_eq!(config.jumps[0].user, "fallback");
+    Ok(())
+}
+
+#[test]
+fn reads_system_drop_ins_without_a_home_or_main_file() -> io::Result<()> {
+    let temp = tempfile::tempdir()?;
+    let system = temp.path();
+    let hosts = || list_hosts_from_rules(&load_configs(None, Some(system))?);
+    assert!(hosts()?.is_empty());
+    let snippets = system.join("ssh_config.d");
+    fs::create_dir(&snippets)?;
+    fs::write(snippets.join("shared.conf"), "Host shared\n Port 2022\n")?;
+    fs::write(snippets.join("old.conf.bak"), "Host ignored\n")?;
+    let entries = hosts()?;
+    assert_eq!(entries.len(), 1);
+    assert_eq!(entries[0].alias, "shared");
+    assert_eq!(entries[0].port, Some(2022));
+
+    // An explicit, scoped Include must not also be applied unconditionally.
+    fs::write(
+        system.join("ssh_config"),
+        "Match host other\n Include ssh_config.d/*.conf\n",
+    )?;
+    assert!(hosts()?.is_empty());
+    Ok(())
+}
+
+#[test]
+fn system_connect_timeout_uses_time_units_and_respects_user_and_explicit_values() -> io::Result<()>
+{
+    let temp = tempfile::tempdir()?;
+    let user = temp.path().join("config");
+    let system = temp.path().join("system");
+    fs::create_dir(&system)?;
+    let main = system.join("ssh_config");
+    let defaults = AppConfig::default();
+    let resolve = |rules: &[Rule], timeout| {
+        connection(
+            rules,
+            Destination::parse("alice@office")?,
+            &defaults,
+            None,
+            None,
+            timeout,
+        )
+    };
+
+    for (value, seconds) in [("30s", 30), ("1m", 60), ("1M30s", 90), ("5m", 300)] {
+        fs::write(&main, format!("Host *\n ConnectTimeout {value}\n"))?;
+        let rules = load_configs(Some(&user), Some(&system))?;
+        let config = resolve(&rules, None)?;
+        assert_eq!(config.connect_timeout_secs, seconds);
+        ssh_proxy_core::validate(&config, &ssh_proxy_core::Action::List).unwrap();
+        assert_eq!(resolve(&rules, Some(47))?.connect_timeout_secs, 47);
+    }
+
+    fs::write(&main, "Host *\n ConnectTimeout invalid\n")?;
+    let rules = load_configs(Some(&user), Some(&system))?;
+    assert_eq!(
+        resolve(&rules, None).unwrap_err().kind(),
+        io::ErrorKind::InvalidData
+    );
+    // Explicit task values bypass lower-priority value parsing, not just a
+    // successfully parsed setting. This is also the path used by the WebUI.
+    assert_eq!(resolve(&rules, Some(47))?.connect_timeout_secs, 47);
+
+    fs::write(&user, "Host office\n ConnectTimeout 2m\n")?;
+    let rules = load_configs(Some(&user), Some(&system))?;
+    assert_eq!(resolve(&rules, None)?.connect_timeout_secs, 120);
+    assert_eq!(resolve(&rules, Some(47))?.connect_timeout_secs, 47);
+    Ok(())
+}
+
+#[test]
+fn ssh_and_explicit_timeouts_still_obey_core_bounds() -> io::Result<()> {
+    let defaults = AppConfig::default();
+    for seconds in [0, 301, u64::MAX] {
+        let config = resolve_text(
+            &format!("Host *\n ConnectTimeout {seconds}s\n"),
+            "alice@office",
+        )?;
+        assert_eq!(config.connect_timeout_secs, seconds);
+        assert!(ssh_proxy_core::validate(&config, &ssh_proxy_core::Action::List).is_err());
+
+        let config = connection(
+            &[],
+            Destination::parse("alice@office")?,
+            &defaults,
+            None,
+            None,
+            Some(seconds),
+        )?;
+        assert!(ssh_proxy_core::validate(&config, &ssh_proxy_core::Action::List).is_err());
+    }
+    Ok(())
 }
 
 #[test]
@@ -76,7 +230,7 @@ fn disabled_known_hosts_never_falls_back_to_other_trust_files() {
         ..Default::default()
     };
     let target = || Destination::parse("alice@office").unwrap();
-    let error = connection(&rules, target(), &defaults, None, None).unwrap_err();
+    let error = connection(&rules, target(), &defaults, None, None, None).unwrap_err();
     assert!(error.to_string().contains("UserKnownHostsFile none"));
     // An explicit override supplies a trust file and can resolve the destination.
     let config = connection(
@@ -85,6 +239,7 @@ fn disabled_known_hosts_never_falls_back_to_other_trust_files() {
         &defaults,
         None,
         Some(Path::new("explicit-hosts")),
+        None,
     )
     .unwrap();
     assert_eq!(
@@ -170,7 +325,7 @@ fn host_paths_override_defaults_and_relay_flags_do_not_replace_jump_paths() {
     };
     let rules = load(&path).unwrap();
     let target = || Destination::parse("office").unwrap();
-    let config = connection(&rules, target(), &defaults, None, None).unwrap();
+    let config = connection(&rules, target(), &defaults, None, None, None).unwrap();
     assert_eq!(config.retry, defaults.retry);
     assert_eq!(config.relay.port, 2222);
     assert_eq!(config.relay.user, "alice");
@@ -186,6 +341,7 @@ fn host_paths_override_defaults_and_relay_flags_do_not_replace_jump_paths() {
         &defaults,
         Some(Path::new("~/relay-key")),
         Some(Path::new("relay-hosts")),
+        None,
     )
     .unwrap();
     assert_eq!(
@@ -219,6 +375,7 @@ fn reads_nested_includes_in_scope_again_after_edits() {
             &load(&path).unwrap(),
             Destination::parse("alice@office").unwrap(),
             &AppConfig::default(),
+            None,
             None,
             None,
         )
@@ -261,6 +418,7 @@ fn rejects_directory_configs_and_accepts_regular_symlink_includes() {
             &load(&config).unwrap(),
             Destination::parse("alice@office").unwrap(),
             &AppConfig::default(),
+            None,
             None,
             None,
         )

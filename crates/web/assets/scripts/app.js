@@ -281,7 +281,7 @@ async function init() {
             updateSshHostPreview();
             if (state.sshHostsWarning) {
                 notify(
-                    `读取 ~/.ssh/config 时出现告警：${state.sshHostsWarning}`,
+                    `读取 SSH 配置时出现告警：${state.sshHostsWarning}`,
                     true,
                 );
             }

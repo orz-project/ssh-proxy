@@ -43,6 +43,43 @@ fn expands_standard_patterns_in_the_existing_order() {
 }
 
 #[test]
+fn wildcards_require_a_literal_leading_dot_in_each_component() -> io::Result<()> {
+    let directory = tempfile::tempdir()?;
+    let root = directory.path();
+    fs::create_dir(root.join("visible"))?;
+    fs::create_dir(root.join(".hidden"))?;
+    for name in [
+        "live.conf",
+        ".old.conf",
+        ".secret.conf",
+        "visible/child.conf",
+        "visible/.secret.conf",
+        ".hidden/child.conf",
+        ".hidden/.secret.conf",
+    ] {
+        fs::write(root.join(name), "")?;
+    }
+
+    for (pattern, expected) in [
+        ("*.conf", vec!["live.conf"]),
+        ("[.]old.conf", vec![]),
+        (".*.conf", vec![".old.conf", ".secret.conf"]),
+        ("*/child.conf", vec!["visible/child.conf"]),
+        (".hidden/*.conf", vec![".hidden/child.conf"]),
+        ("**/child.conf", vec!["visible/child.conf"]),
+        (
+            "**/.secret.conf",
+            vec![".secret.conf", "visible/.secret.conf"],
+        ),
+    ] {
+        let actual = expand(&root.join(pattern), &mut IncludeBudget::default(), 1024)?;
+        let expected: Vec<_> = expected.into_iter().map(|name| root.join(name)).collect();
+        assert_eq!(actual, expected, "{pattern}");
+    }
+    Ok(())
+}
+
+#[test]
 fn rejects_directory_work_and_match_limits() {
     let directory = tempfile::tempdir().unwrap();
     for name in ["a", "b", "c"] {

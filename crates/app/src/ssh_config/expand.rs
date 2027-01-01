@@ -59,6 +59,41 @@ pub(super) fn parse_port(value: &str) -> io::Result<u16> {
         .ok_or_else(|| invalid("app.diagnostic.ssh.port"))
 }
 
+pub(crate) fn parse_connect_timeout(mut value: &str) -> io::Result<u64> {
+    let invalid_timeout = || invalid("app.diagnostic.ssh.connect_timeout");
+    if value.is_empty() {
+        return Err(invalid_timeout());
+    }
+    let mut seconds = 0_u64;
+    while !value.is_empty() {
+        let digits = value
+            .find(|ch: char| !ch.is_ascii_digit())
+            .unwrap_or(value.len());
+        let amount = value[..digits]
+            .parse::<u64>()
+            .map_err(|_| invalid_timeout())?;
+        value = &value[digits..];
+        let multiplier = match value.as_bytes().first() {
+            None => 1,
+            Some(b's' | b'S') => 1,
+            Some(b'm' | b'M') => 60,
+            Some(b'h' | b'H') => 60 * 60,
+            Some(b'd' | b'D') => 24 * 60 * 60,
+            Some(b'w' | b'W') => 7 * 24 * 60 * 60,
+            _ => return Err(invalid_timeout()),
+        };
+        seconds = amount
+            .checked_mul(multiplier)
+            .and_then(|amount| seconds.checked_add(amount))
+            .ok_or_else(invalid_timeout)?;
+        if !value.is_empty() {
+            value = &value[1..];
+        }
+    }
+    // Keep the core's existing 1..=300 second validation separate from syntax.
+    Ok(seconds)
+}
+
 pub(crate) fn expand_hostname(value: &str, alias: &str) -> io::Result<String> {
     let mut host = String::new();
     let mut chars = value.chars().peekable();

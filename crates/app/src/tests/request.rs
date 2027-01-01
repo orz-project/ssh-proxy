@@ -70,3 +70,14 @@ fn rejects_missing_required_ports() {
     assert!(Operation::Connect.action(&options).is_err());
     assert!(Operation::Kill.action(&options).is_err());
 }
+
+#[test]
+fn explicit_connect_timeout_is_forwarded_to_ssh_resolution() {
+    let options = TaskOptions {
+        relay: "alice@127.0.0.1".into(),
+        connect_timeout_secs: Some(47),
+        ..Default::default()
+    };
+    let resolved = options.resolve(&AppConfig::default(), &[], false).unwrap();
+    assert_eq!(resolved.connect_timeout_secs, 47);
+}

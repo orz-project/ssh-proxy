@@ -1,7 +1,7 @@
 //! Bounded expansion of OpenSSH Include paths.
 
 use crate::diagnostic::{LocalizedError, LocalizedText};
-use glob::Pattern;
+use glob::{MatchOptions, Pattern};
 use std::{
     ffi::OsString,
     fs, io,
@@ -121,18 +121,19 @@ pub(crate) fn expand(
         }
         for entry in entries {
             let entry = entry?;
-            let child = path.join(entry.file_name());
+            let name = entry.file_name();
+            let child = path.join(&name);
             budget.entry(&child)?;
             match &segments[index] {
-                Segment::Recursive if child.is_dir() => {
+                Segment::Recursive
+                    if !name.as_encoded_bytes().starts_with(b".") && child.is_dir() =>
+                {
                     if index + 1 == segments.len() {
                         add_match(&mut matches, child.clone(), max_matches)?;
                     }
                     pending.push((child, index));
                 }
-                Segment::Wildcard(pattern)
-                    if matches_name(pattern, &entry.file_name(), budget)? =>
-                {
+                Segment::Wildcard(pattern) if matches_name(pattern, &name, budget)? => {
                     pending.push((child, index + 1));
                 }
                 _ => {}
@@ -168,7 +169,13 @@ fn matches_name(
             .len()
             .saturating_mul(name.len().saturating_add(1)),
     )?;
-    Ok(pattern.matches(name))
+    Ok(pattern.matches_with(
+        name,
+        MatchOptions {
+            require_literal_leading_dot: true,
+            ..MatchOptions::new()
+        },
+    ))
 }
 
 fn add_match(matches: &mut Vec<PathBuf>, path: PathBuf, max_matches: usize) -> io::Result<()> {
